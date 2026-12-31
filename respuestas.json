@@ -1,7 +1,7 @@
 [
  {
   "p": "¿La orden que sale abierta es la de antes, que ya no funciona, o sirve?",
-  "r": "La de antes ya no sirve: el Short de Bitcoin en 48.950 tocó su stop loss el 30 de diciembre. La que sale ahora es otra: Long en 49.250, con stop loss en 48.600. Está vigente hasta el 31 de diciembre a las 19:00, hora de Panamá, y solo se entra si el precio baja hasta 49.100 a 49.400 y una vela de 1 hora cierra por encima de 49.100.",
-  "f": "2026-12-31T00:25:00Z"
+  "r": "La de antes ya no sirve: el Short de Bitcoin en 48.950 tocó su stop loss el 30 de diciembre. Después hubo un Long en 49.250, que se retiró esa noche sin entrar porque el precio subió sin bajar hasta ahí. La orden de Bitcoin que vale ahora es un Long en 50.650, con stop loss en 49.850, hasta el 31 de diciembre a las 23:00, hora de Panamá. Solo se entra si el precio baja hasta 50.500 a 50.800 y una vela de 1 hora cierra por encima de 50.500.",
+  "f": "2026-12-31T04:15:00Z"
  }
 ]
