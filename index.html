@@ -25,17 +25,13 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 #side footer{margin-top:auto;padding:12px;color:var(--mu);font-size:13px}
 main{padding:18px 20px 40px;display:grid;gap:14px}
 #top{display:none}
-.card{background:linear-gradient(160deg,var(--p2),var(--p) 60%);border:1px solid var(--ln);border-radius:18px;padding:16px}
+.card{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:18px}
 #aviso{display:flex;gap:12px;align-items:center;border-color:#6b5220;background:#1c1608;color:#ffe2ad;padding:12px 16px}
 #aviso[hidden]{display:none}
 #pares{display:flex;gap:10px;overflow-x:auto;scrollbar-width:thin}#pares button{flex:1 0 132px;display:grid;text-align:left;border:1px solid var(--ln);background:var(--p);border-radius:14px;padding:9px 14px;min-height:56px}#pares button[aria-pressed=true]{border-color:var(--vi);background:linear-gradient(150deg,#241a52,#0c1a33)}
-#stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-#stats div{padding:14px 16px}#stats b{display:block;font-size:23px;font-weight:700;line-height:1.25}
-#cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
-.col{display:grid;gap:14px}
 #sel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 #sel button{text-align:left;border:1px solid var(--ln);background:var(--p);border-radius:16px;padding:12px 14px;display:grid;gap:3px}
-#sel button[aria-pressed=true]{border-color:var(--cy);background:linear-gradient(150deg,#0d3547,#0c1a33);box-shadow:0 0 22px #22d3ee33}
+#sel button[aria-pressed=true]{border-color:var(--cy);background:linear-gradient(150deg,#0d3547,#0c1a33)}
 .tag{display:inline-block;font-size:13px;font-weight:700;border-radius:8px;padding:1px 9px;justify-self:start}
 .Long{background:#0c3b2b;color:#5cf0b4}.Neutro{background:#3a2c0c;color:#ffd68a}.Short{background:#47141f;color:#ff9aa8}
 .head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
@@ -49,7 +45,7 @@ main{padding:18px 20px 40px;display:grid;gap:14px}
 .key{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}.key i{display:inline-block;width:16px;height:0;border-top:2.5px solid;margin-right:6px;vertical-align:middle}
 .f{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;align-items:center;gap:10px;border-top:1px solid var(--ln);min-height:50px}
 .f b{font-size:18px}.f button{width:44px;height:44px;border:0;background:none;color:var(--cy);display:grid;place-items:center;border-radius:10px}.f button:hover{background:#12314a}
-.go{width:100%;min-height:52px;border:0;border-radius:14px;font-weight:800;font-size:16px;color:#03141c;background:linear-gradient(100deg,#25c9f5,#2fe0b0);box-shadow:0 0 26px #22d3ee40;margin-top:12px}
+.go{width:100%;min-height:52px;border:0;border-radius:14px;font-weight:800;font-size:16px;color:#03141c;background:linear-gradient(100deg,#25c9f5,#2fe0b0);margin-top:12px}
 .note{border-radius:12px;background:#0d1b30;padding:10px 12px;margin:12px 0}
 .esc{display:grid;gap:4px;margin-top:14px}.esc div{display:flex;justify-content:space-between;gap:12px;font-weight:700}
 .bar{height:8px;border-radius:4px;background:#17243b;overflow:hidden}.bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#6d5bf0,#22d3ee)}
@@ -65,34 +61,52 @@ td button{border:0;background:none;padding:10px 0;font-weight:700;text-align:lef
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #carga{padding:60px 20px;text-align:center}
 .ana{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
-@media(max-width:1180px){#cols{grid-template-columns:minmax(0,1fr)}.col{display:contents}#orden{order:1}#riesgo{order:2}#analisis{order:3}#historial{order:4}#app{grid-template-columns:76px minmax(0,1fr)}#side span,#side footer{display:none}#side{padding:18px 12px}#side .logo{padding:0 8px 16px}#side a{justify-content:center;padding:0}}
-@media(max-width:720px){
-#app{display:block}#side{display:none}main{padding:14px 16px 120px;gap:12px}
-#top{display:flex;align-items:center;justify-content:space-between}
-#stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--p);border:1px solid var(--ln);border-radius:18px;padding:12px 0}
-#stats .card{background:none;border:0;border-radius:0;padding:2px 8px;text-align:center}#stats .card+.card{border-left:1px solid var(--ln)}#stats .card:first-child{display:none}#stats .card:nth-child(2){border-left:0}#stats b{font-size:16px}
-.card{padding:14px}#sel{gap:8px}#sel button{padding:10px}#sel .n{font-size:13px;line-height:1.3}
-#g{height:400px}.head .seg{width:100%}.seg button{flex:1;padding:0 6px}
-#nav{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:1fr 1fr 84px 1fr 1fr;align-items:center;background:#0a1222f5;border-top:1px solid #21486a;border-radius:22px 22px 0 0;padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px))}
-#nav a{display:grid;justify-items:center;gap:2px;color:var(--mu);text-decoration:none;font-size:13px;font-weight:600;min-height:48px;align-content:center}#nav a.on{color:var(--cy)}
-#nav button{width:68px;height:68px;margin:-30px auto 0;border-radius:50%;border:5px solid #0a1222;background:linear-gradient(140deg,#22c3f8,#2fe0b0);color:#03141c;display:grid;place-items:center;box-shadow:0 0 28px #22d3ee66}#nav button svg{width:26px;height:26px}
-.ana{grid-template-columns:minmax(0,1fr)}#grafica .head>div{width:100%}.stack thead{display:none}.stack tr{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ln);padding:8px 0}.stack td{border:0;padding:3px 0}.stack td:nth-child(even){text-align:right}.stack td:last-child{grid-column:1/-1}
-}
+
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 #punto{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mu);margin-right:7px}#punto.on{background:var(--up);animation:lat 1.6s infinite}#punto.mal{background:var(--am)}
 @keyframes lat{0%{box-shadow:0 0 0 0 #1fcf8b99}100%{box-shadow:0 0 0 9px #1fcf8b00}}
 .price{transition:color .5s}.price.sube{color:var(--up);transition:none}.price.baja{color:var(--dn);transition:none}
 @media(prefers-reduced-motion:reduce){#punto.on{animation:none}}
-#ayuda{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}#respuestas{grid-column:1/-1}
-#ayuda form{display:grid;gap:14px}#ayuda form>p{margin-top:-8px}#ayuda .go{margin:0}#ayuda .go:disabled{opacity:.6}
 textarea{font:inherit;font-size:16px;color:var(--ink);width:100%;min-height:92px;border-radius:11px;border:1px solid #2a3d5e;background:#070c17;padding:10px 11px;resize:vertical}
 fieldset{border:0;padding:0;margin:0}legend{padding:0;font-size:13px;color:var(--mu);margin-bottom:6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative;display:block;color:var(--ink);font-size:15px}.chips input{position:absolute;inset:0;opacity:0;min-height:0;height:100%;margin:0;cursor:pointer}
 .chips span{display:grid;place-items:center;min-height:44px;min-width:44px;padding:0 14px;border:1px solid #2a3d5e;border-radius:11px;background:#070c17}
 .chips input:checked+span{border-color:var(--cy);background:#123d52;color:#9ff0ff}.chips input:focus-visible+span{outline:2px solid var(--cy);outline-offset:2px}
 .trampa{position:absolute;left:-9999px}.qa{border-top:1px solid var(--ln);padding:12px 0;max-width:75ch;overflow-wrap:anywhere}.qa p{white-space:pre-line}.qa b{display:block;margin-bottom:4px}
-#top a:not([hidden])+.tag{display:none}#top a{display:inline-flex;align-items:center;min-height:44px;color:var(--cy);font-weight:700;text-decoration:none}
-@media(max-width:900px){#ayuda{grid-template-columns:minmax(0,1fr)}}
+
+main{padding:22px 24px 56px;gap:18px;align-content:start}
+h1{font-size:26px;font-weight:800;line-height:1.2;text-wrap:balance}h2{line-height:1.3}
+.vw{display:grid;gap:18px}.vw>*{margin:0}.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.op{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:18px;align-items:start}.pila{display:grid;gap:18px}
+.enc{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;justify-content:space-between}.enc p{max-width:75ch;margin-top:6px}
+.lk{border:0;background:none;color:var(--cy);font-weight:700;padding:0;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+.sec{border:1px solid #2f5f7c;background:#0d2233;color:#bff2ff;border-radius:12px;min-height:44px;padding:0 16px;font-weight:700}
+.cif{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--p);border:1px solid var(--ln);border-radius:16px}.cif div{padding:16px 18px}.cif div+div{border-left:1px solid var(--ln)}.cif b{display:block;font-size:24px;line-height:1.25;margin-top:2px}
+#entrada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:18px 40px;align-items:center;padding:28px;background:#0c2032;border-color:#23516e}#entrada form{display:grid;gap:10px}#entrada .go{margin:0}
+.ord{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--ln);background:none;padding:14px 0}.ord:last-child{padding-bottom:0}.ord .der{text-align:right}.ord b .tag{margin-right:8px}
+.vac{padding:14px 0 0}#ahora,#ultimas{margin-top:12px}
+#mias .m{border-top:1px solid var(--ln);padding:16px 0;display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr)) 90px 44px;gap:12px 16px;align-items:end}#mias .m>div:first-child{align-self:center}#mias .res{align-self:center;text-align:right;font-weight:800;font-size:18px}#mias .q{border:0;background:none;color:var(--mu);width:44px;height:44px;font-size:22px;border-radius:10px}#mias .q:hover{background:#12314a;color:var(--ink)}
+#curva{display:block;width:100%;height:150px;margin-top:12px}
+.dos>:only-child{grid-column:1/-1}
+.chat{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;height:min(660px,78vh);gap:12px}#log{overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 4px 4px 0;scrollbar-width:thin;overscroll-behavior:contain}
+.b{max-width:86%;padding:10px 14px;border-radius:16px;white-space:pre-line;overflow-wrap:anywhere;background:#13223a;align-self:flex-start;border-bottom-left-radius:5px}.b.yo{align-self:flex-end;background:#0f4a5e;border-radius:16px 16px 5px}.b small{display:block;color:var(--mu);font-size:13px;margin-bottom:2px}
+#sug{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}#sug button{flex:none;border:1px solid #2a3d5e;background:none;border-radius:11px;min-height:44px;padding:0 13px;font-size:14px}
+#fchat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#fchat .go{margin:0;width:auto;min-height:46px;padding:0 18px}
+#mejorar{display:grid;gap:16px}#mejorar .go{margin:0}#mejorar>p{margin-top:-10px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--mu)}details[open] summary::after{content:"−"}
+#sel{gap:10px}#sel button{border-radius:14px}
+@media(max-width:1240px){#app{grid-template-columns:92px minmax(0,1fr)}#side{padding:18px 8px}#side .logo{justify-content:center;padding:0 0 16px}#side .logo span,#side footer{display:none}#side a{flex-direction:column;justify-content:center;gap:3px;padding:8px 0;font-size:13px;min-height:58px}}
+@media(max-width:980px){.op,.dos{grid-template-columns:minmax(0,1fr)}#mias .m{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}#mias .m>div:first-child{grid-column:1/-1;grid-row:1;padding-right:84px}#mias .res{grid-column:2/-1;grid-row:1;align-self:start}}
+@media(max-width:720px){
+#app{display:block}#side{display:none}main{padding:14px 16px 104px;gap:14px}.vw,.pila,.op,.dos{gap:14px}h1{font-size:23px}
+#top{display:flex;align-items:center;justify-content:space-between}
+.card{padding:16px}.cif{grid-template-columns:repeat(2,minmax(0,1fr))}.cif div{padding:12px 16px}.cif div:nth-child(3){border-left:0}.cif div:nth-child(n+3){border-top:1px solid var(--ln)}
+#entrada{grid-template-columns:minmax(0,1fr);padding:20px 16px}#sel{gap:8px}#sel button{padding:10px}#sel .n{font-size:13px;line-height:1.3}
+#g{height:380px}.head .seg{width:100%}.seg button{flex:1;padding:0 6px}#grafica .head>div{width:100%}
+#nav{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0a1222;border-top:1px solid #21486a;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+#nav a{display:grid;justify-items:center;gap:2px;color:var(--mu);text-decoration:none;font-size:13px;font-weight:600;min-height:50px;align-content:center;border-radius:12px}#nav a.on{color:#9ff0ff;background:#123d52}
+.ana{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ln);padding:8px 0}.stack td{border:0;padding:3px 0}.stack td:nth-child(even){text-align:right}.stack td:last-child{grid-column:1/-1}
+.chat{height:calc(100dvh - 190px);min-height:420px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1" y2="1"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs>
 <symbol id="s-logo" viewBox="0 0 34 34"><path d="M7 4v26M7 9h0" stroke="url(#lg)" stroke-width="2"/><rect x="3" y="9" width="8" height="14" rx="2" fill="url(#lg)"/><path d="M17 8v22" stroke="url(#lg)" stroke-width="2"/><rect x="13" y="14" width="8" height="11" rx="2" fill="url(#lg)"/><path d="M27 3v20" stroke="url(#lg)" stroke-width="2"/><rect x="23" y="6" width="8" height="12" rx="2" fill="url(#lg)"/></symbol>
@@ -102,34 +116,39 @@ fieldset{border:0;padding:0;margin:0}legend{padding:0;font-size:13px;color:var(-
 <symbol id="s-rie" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
 <symbol id="s-his" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
 <symbol id="s-msj" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/></symbol>
+<symbol id="s-ini" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
 <symbol id="s-cop" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h8"/></symbol></svg>
 <div id="app">
 <nav id="side" aria-label="Secciones"><div class="logo"><svg><use href="#s-logo"/></svg><span>Base de trading</span></div>
-<a href="#grafica" class="on" aria-label="Gráfica"><svg class="i"><use href="#s-graf"/></svg><span>Gráfica</span></a><a href="#orden" aria-label="Orden"><svg class="i"><use href="#s-ord"/></svg><span>Orden</span></a><a href="#analisis" aria-label="Análisis"><svg class="i"><use href="#s-ana"/></svg><span>Análisis</span></a><a href="#riesgo" aria-label="Riesgo"><svg class="i"><use href="#s-rie"/></svg><span>Riesgo</span></a><a href="#historial" aria-label="Historial"><svg class="i"><use href="#s-his"/></svg><span>Historial</span></a><a href="#ayuda" data-web hidden aria-label="Preguntas"><svg class="i"><use href="#s-msj"/></svg><span>Preguntas</span></a>
+<a href="#inicio"><svg class="i"><use href="#s-ini"/></svg><span>Inicio</span></a><a href="#operar"><svg class="i"><use href="#s-graf"/></svg><span>Operar</span></a><a href="#analisis"><svg class="i"><use href="#s-ana"/></svg><span>Análisis</span></a><a href="#progreso"><svg class="i"><use href="#s-his"/></svg><span>Progreso</span></a><a href="#ayuda"><svg class="i"><use href="#s-msj"/></svg><span>Ayuda</span></a>
 <footer>Análisis educativo. No es una recomendación de inversión.</footer></nav>
-<main><header id="top"><div class="logo"><svg><use href="#s-logo"/></svg>Base de trading</div><a href="#ayuda" data-web hidden>Preguntar</a><span class="tag" id="sesgo2"></span></header>
-<p id="rev" class="sm mu" hidden></p><p id="carga" class="mu">Cargando análisis…</p>
+<main><header id="top"><div class="logo"><svg><use href="#s-logo"/></svg>Base de trading</div></header>
+<p id="carga" class="mu">Cargando análisis…</p>
 <div id="todo" hidden style="display:contents">
-<div id="aviso" class="card" role="status" hidden></div>
-<section id="stats" aria-label="Resumen"></section>
+<div class="vw" data-vw="inicio">
+<form id="entrada" class="card" hidden><div><h1>Bienvenido a la Base de trading</h1><p class="mu" style="margin-top:8px">Pon tu nombre y la página guardará las órdenes que copies, cómo terminaron y tu progreso.</p></div><div style="display:grid;gap:10px"><label>Tu nombre<input id="nom" name="n" maxlength="40" required autocomplete="given-name"></label><button class="go">Empezar</button><p class="sm mu">Se guarda solo en este aparato. No pedimos correo ni contraseña.</p></div></form>
+<div id="saludo" class="enc" hidden><div><h1 id="hola"></h1></div><button class="lk" id="cnom">Cambiar nombre</button></div>
+<div class="cif" id="cif1"></div>
+<p id="rev" class="mu" style="max-width:85ch" hidden></p>
+<div class="dos"><section class="card"><h2>Órdenes que sirven ahora</h2><div id="ahora"></div></section><section class="card"><div class="enc"><h2>Tus últimas órdenes</h2><a class="lk" href="#progreso" style="min-height:0">Ver todas</a></div><div id="ultimas"></div></section></div>
+</div>
 <section id="pares" aria-label="Elige un par"></section>
-<div id="cols"><div class="col">
-<section id="sel" aria-label="Elige una orden"></section>
-<section id="grafica" class="card"><div class="head"><div><h1 id="par" style="font-size:17px"></h1><div class="price" id="precio"></div><p class="sm mu"><i id="punto" hidden></i><span id="cuando"></span></p><div id="cg" hidden style="margin-top:8px;max-width:34ch"><p class="sm" id="cgt" role="status" style="margin-bottom:8px"></p><button id="cgb" class="go" style="width:auto;padding:10px 16px;min-height:44px">Activar precio en vivo</button></div></div>
+<div class="vw" data-vw="operar"><div id="aviso" class="card" role="status" hidden></div>
+<div class="op"><div class="pila"><section id="sel" aria-label="Elige una orden"></section>
+<section id="grafica" class="card"><div class="head"><div><h2><span id="par"></span> <span class="tag" id="sesgo2" style="margin-left:6px"></span></h2><div class="price" id="precio"></div><p class="sm mu"><i id="punto" hidden></i><span id="cuando"></span></p><div id="cg" hidden style="margin-top:8px;max-width:34ch"><p class="sm" id="cgt" role="status" style="margin-bottom:8px"></p><button id="cgb" class="go" style="width:auto;padding:10px 16px;min-height:44px">Activar precio en vivo</button></div></div>
 <div style="display:grid;gap:8px"><div class="seg" id="vista"><button data-v="hoy">Como está</button><button data-v="pred">Con predicción</button></div><div class="seg" id="tfs"></div></div></div>
 <p id="lec" class="sm mu"></p><svg id="g" role="img"></svg><div class="key sm mu" id="key"></div></section>
-<section id="analisis" class="card"></section>
-<section id="historial" class="card"><h2>Historial</h2><p class="mu sm" id="res"></p><table class="stack"><thead><tr><th>Orden<th>Fecha<th>Entrada<th>Resultado en R<th>Estado</thead><tbody id="filas"></tbody></table></section>
-</div><div class="col">
-<section id="orden" class="card"></section>
-<section id="riesgo" class="card"><h2>Riesgo</h2><p class="sm mu" id="rnota"></p><div class="fields"><label style="grid-column:1/-1">Bróker<select id="brk"></select></label><label id="lotl" style="grid-column:1/-1" hidden><span id="lott"></span><input id="lot" inputmode="decimal" placeholder="Míralo en tu bróker"></label><label>Capital USD<input id="cap" inputmode="decimal" placeholder="1000"></label><label>Riesgo %<input id="rsk" inputmode="decimal" placeholder="1"></label><label>Palanca x<input id="lev" inputmode="decimal" placeholder="3"></label></div><div id="rout"></div></section>
+</div><div class="pila"><section id="orden" class="card"></section>
+<section id="riesgo" class="card"><h2>Cuánto poner</h2><p class="sm mu" id="rnota"></p><div class="fields"><label style="grid-column:1/-1">Bróker<select id="brk"></select></label><label id="lotl" style="grid-column:1/-1" hidden><span id="lott"></span><input id="lot" inputmode="decimal" placeholder="Míralo en tu bróker"></label><label>Capital USD<input id="cap" inputmode="decimal" placeholder="1000"></label><label>Riesgo %<input id="rsk" inputmode="decimal" placeholder="1"></label><label>Palanca x<input id="lev" inputmode="decimal" placeholder="3"></label></div><div id="rout"></div></section>
 </div></div></div>
-<section id="ayuda" data-web hidden aria-label="Preguntas y opiniones">
-<form id="fduda" class="card"><h2>Preguntas y dudas</h2><p class="sm mu">Escribe lo que no entiendas o lo que quieras decirnos. No necesitas cuenta.</p>
-<label>¿De qué se trata?<select name="tipo"><option>Pregunta</option><option>Duda sobre una orden</option><option>Algo no funciona</option><option>Mensaje o idea</option></select></label>
-<label>Tu mensaje<textarea name="msj" maxlength="1500" required placeholder="Por ejemplo: ¿qué significa stop loss?"></textarea></label>
-<label>Tu nombre (opcional)<input name="nombre" maxlength="60" autocomplete="given-name"></label><input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button class="go">Enviar mensaje</button><p class="sm mu" role="status">La respuesta puede publicarse aquí abajo, sin tu nombre. No escribas contraseñas ni datos de tus cuentas.</p></form>
+<div class="vw" data-vw="analisis"><section id="analisis" class="card"></section></div>
+<div class="vw" data-vw="progreso"><div class="enc"><div><h1>Tu progreso</h1><p class="mu">Aquí se guarda cada orden que copias. El resultado se rellena solo con el mercado; corrígelo si a ti te fue distinto.</p></div></div>
+<div class="cif" id="cif2"></div>
+<section class="card" id="evol" hidden><h2>Resultado acumulado</h2><p class="sm mu">En R: 1 R es lo que arriesgas en cada orden.</p><svg id="curva" role="img"></svg></section>
+<section class="card"><h2>Órdenes que copiaste</h2><div id="mias" style="margin-top:12px"></div></section>
+<section class="card" data-web hidden id="segui"><h2>Ayuda a mejorar las órdenes</h2><p class="mu" style="margin:6px 0 14px;max-width:75ch">Manda a Claude las órdenes que copiaste, tu precio de entrada y cómo terminaron. No se envía tu capital ni tu nombre. Con eso se compara lo previsto con lo que pasó de verdad.</p><button class="sec" id="bseg">Enviar mi seguimiento</button> <span class="sm mu" role="status" id="eseg"></span></section>
+<section id="historial" class="card"><h2>Todas las órdenes de la página</h2><p class="mu sm" id="res"></p><table class="stack"><thead><tr><th>Orden<th>Fecha<th>Entrada<th>Resultado en R<th>Estado</thead><tbody id="filas"></tbody></table></section></div>
+<div class="vw" data-vw="ayuda" id="vayuda"><div class="dos"><section class="card chat" aria-label="Chat de preguntas"><div><h2>Pregunta lo que quieras</h2><p class="sm mu">Contesta un asistente automático. Lo que no sepa se lo pasa a Claude. No escribas contraseñas ni datos de tus cuentas.</p></div><div id="log" role="log" aria-live="polite" tabindex="0"></div><div id="sug"></div><form id="fchat"><input id="preg" maxlength="600" autocomplete="off" aria-label="Escribe tu pregunta" placeholder="Escribe tu pregunta"><button class="go">Enviar</button></form></section>
 <form id="mejorar" class="card"><h2>Ayúdanos a mejorar la página</h2><p class="sm mu">Tarda un minuto. Contesta solo lo que quieras.</p>
 <fieldset><legend>¿Qué te parece la página? 1 es muy mala y 5 es muy buena</legend><div class="chips"><label><input type="radio" name="nota" value="1"><span>1</span></label><label><input type="radio" name="nota" value="2"><span>2</span></label><label><input type="radio" name="nota" value="3"><span>3</span></label><label><input type="radio" name="nota" value="4"><span>4</span></label><label><input type="radio" name="nota" value="5"><span>5</span></label></div></fieldset>
 <fieldset><legend>¿Se entienden las órdenes para copiar?</legend><div class="chips"><label><input type="radio" name="claro" value="Sí"><span>Sí</span></label><label><input type="radio" name="claro" value="Más o menos"><span>Más o menos</span></label><label><input type="radio" name="claro" value="No"><span>No</span></label></div></fieldset>
@@ -139,10 +158,10 @@ fieldset{border:0;padding:0;margin:0}legend{padding:0;font-size:13px;color:var(-
 <label>¿Algo te confundió o no funcionó?<textarea name="fallo" maxlength="1000"></textarea></label>
 <label>¿Qué otros pares te gustaría ver?<input name="pares" maxlength="200"></label>
 <label>Tu nombre (opcional)<input name="nombre" maxlength="60" autocomplete="given-name"></label><input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button class="go">Enviar opinión</button><p class="sm mu" role="status"></p></form>
-<div id="respuestas" class="card"><h2>Preguntas respondidas</h2><div id="qas" style="margin-top:10px"><p class="mu">Todavía no hay respuestas publicadas.</p></div></div>
-</section></main></div>
-<nav id="nav" aria-label="Secciones"><a href="#grafica" class="on"><svg class="i"><use href="#s-graf"/></svg>Gráfica</a><a href="#orden"><svg class="i"><use href="#s-ord"/></svg>Orden</a><button id="cop2" aria-label="Copiar la orden completa"><svg class="i"><use href="#s-cop"/></svg></button><a href="#riesgo"><svg class="i"><use href="#s-rie"/></svg>Riesgo</a><a href="#historial"><svg class="i"><use href="#s-his"/></svg>Historial</a></nav>
+<button class="go">Enviar opinión</button><p class="sm mu" role="status"></p></form></div>
+<details class="card" id="respuestas" hidden><summary>Preguntas que ya respondió Claude</summary><div id="qas"></div></details></div>
+</div></main></div>
+<nav id="nav" aria-label="Secciones"><a href="#inicio"><svg class="i"><use href="#s-ini"/></svg><span>Inicio</span></a><a href="#operar"><svg class="i"><use href="#s-graf"/></svg><span>Operar</span></a><a href="#analisis"><svg class="i"><use href="#s-ana"/></svg><span>Análisis</span></a><a href="#progreso"><svg class="i"><use href="#s-his"/></svg><span>Progreso</span></a><a href="#ayuda"><svg class="i"><use href="#s-msj"/></svg><span>Ayuda</span></a></nav>
 <div id="toast" role="status"></div>
 <script>
 {
@@ -174,10 +193,11 @@ function calc(o){const cap=num(S.pref.cap),r=num(S.pref.rsk)||1,l=num(S.pref.lev
 function texto(o){const k=calc(o),L=[`${par()}${bk()&&bk()!=='otro'?' · '+BROK[bk()][0]:''}`,`${o.lado.toUpperCase()} · Límite`,`Entrada: ${o.entrada}`,`Stop loss: ${o.sl}`,...o.tps.map((t,i)=>`Take profit ${i+1}: ${t.p} (${t.pct}%)`)];
  if(!k.ej&&k.q>0)L.push(k.uni?`Cantidad: ${k.uni} lotes o contratos`:`Cantidad: ${k.q.toFixed(k.d)} ${base()}`,`Apalancamiento: ${k.l}x`);
  L.push(`Condición: ${o.condicion}`,`Entrar desde: ${fechaHora(desde(o))}`,`Entrar hasta: ${fechaHora(hasta(o))} (hora de Panamá)`,'Si no se cumple antes, no entrar.',...(fuera(o)?['CADUCADA: no usar']:[]));return L.join('\n')}
-const copiaOrden=()=>{const o=orden();if(o)copiar(texto(o),fuera(o)?'Orden copiada. Ojo: ya no está vigente':'Orden copiada')};
+const copiaOrden=()=>{const o=orden();if(o){copiar(texto(o),fuera(o)?'Orden copiada. Ojo: ya no está vigente':'Orden copiada y guardada en Progreso');if(!fuera(o))anota(S.a,o)}};
 
 // Precio en vivo: solo vale para el análisis más reciente
-const ult=()=>S.an.filter((a,i)=>S.an.findIndex(b=>b.simbolo===a.simbolo)===i),esUlt=()=>ult().includes(S.a);
+const ORD=['BTCUSDT','ETHUSDT','SOLUSDT','XRPUSDT','EURUSD','GBPUSD'],pos=a=>{const i=ORD.indexOf(a.simbolo);return i<0?99:i};
+const ult=()=>S.an.filter((a,i)=>S.an.findIndex(b=>b.simbolo===a.simbolo)===i).sort((a,b)=>pos(a)-pos(b)),esUlt=()=>ult().includes(S.a);
 // En una web propia (sin Claude) los precios llegan por WebSocket de Kraken; dentro de Claude, por CoinGecko cada minuto
 const WEB=!window.claude?.use,KR={BTCUSDT:'BTC/USD',ETHUSDT:'ETH/USD',SOLUSDT:'SOL/USD',XRPUSDT:'XRP/USD',EURUSD:'EUR/USD',GBPUSD:'GBP/USD'},ks=a=>a.kraken||KR[a.simbolo];
 const viv=a=>S.vivos[WEB?ks(a):a.coingecko],live=()=>esUlt()&&viv(S.a)||null;
@@ -198,7 +218,6 @@ function vivo(){const a=S.a;if(!a)return;const l=live(),uv=esUlt()?ultVela(a):nu
  if(l&&vivo.id===a.id&&vivo.p&&l.p!==vivo.p){const e=$('precio');e.className='price '+(l.p>vivo.p?'sube':'baja');clearTimeout(vivo.x);vivo.x=setTimeout(()=>e.className='price',350)}vivo.id=a.id;vivo.p=l?.p;
  $('cuando').textContent=l?(WEB&&!K.ok?`Reconectando… último precio a las ${h(l.t)}`:fr?`En vivo · ${fu}, ${h(l.t)}`:`${fu}, último precio a las ${h(l.t)}`):`${uv?'Último precio guardado':'Precio del análisis'}: ${fecha(ft)}, ${h(ft)}${WEB?(K.ok?'':'. Conectando con el precio en vivo…'):a.coingecko?'':'. Este par no tiene precio en vivo: CoinGecko solo cubre cripto'}`;
  const av=!WEB&&!(l&&Date.now()-l.t<18e4)&&esUlt()&&a.coingecko&&S.vmsg;$('cg').hidden=!av;$('cgt').textContent=av||'';$('cgb').disabled=!!S.pide;$('cgb').textContent=S.pide?'Esperando a CoinGecko…':'Activar precio en vivo';
- $('st0').textContent=l?a.nombre+' ahora':a.nombre+(uv?', última revisión':' al analizar');$('st0b').textContent=P(p);
  document.querySelectorAll('[data-par] .sm').forEach((e,i)=>{const x=ult()[i];if(x)e.textContent=P(viv(x)?.p??ultVela(x)?.p??x.precio,x)});
  if(!o)return;const mal=l&&(o.lado==='Short'?p>=o.sl:p<=o.sl),d=(o.entrada-p)/p*100;
  $('dist').hidden=!l;$('dist').className='sm '+(mal?'dn':'mu');$('dist').textContent=mal?'El precio ya pasó el stop loss: esta orden está anulada.':`La entrada está un ${N(Math.abs(d),1)} % ${d>=0?'por encima':'por debajo'} del precio actual.`}
@@ -206,10 +225,8 @@ function pinta(){const a=S.a;if(!a)return;const o=orden();S.o=o?.id;const old=o&
  $('carga').hidden=true;$('todo').hidden=false;
  $('aviso').hidden=!old;if(old)$('aviso').textContent=FIN[o.auto]?`Esta orden ${FIN[o.auto]}. No la pongas.`:`Esta orden caducó el ${fechaHora(hasta(o))}. No la pongas.`;
  $('sesgo2').textContent=a.sesgo;$('sesgo2').className='tag '+(a.sesgo==='Alcista'?'Long':a.sesgo==='Bajista'?'Short':'Neutro');
- const mejor=o?Math.max(...o.tps.map(t=>R(o,t.p))):0;
- $('stats').innerHTML=[['<span id="st0"></span>','<span id="st0b"></span>',''],['Tendencia diaria',E(a.sesgo),a.sesgo==='Bajista'?'dn':a.sesgo==='Alcista'?'up':''],['Órdenes propuestas',a.ordenes.length,''],['Ganancia máx. por riesgo',o?N(mejor,1)+' a 1':'Sin orden',o?'up':'']].map(([t,v,c])=>`<div class="card"><span class="sm mu">${t}</span><b class="${c}">${v}</b></div>`).join('');
  $('pares').innerHTML=ult().map(x=>`<button data-par="${E(x.id)}" aria-pressed="${x.simbolo===a.simbolo}"><b>${E(x.nombre)}</b><span class="sm mu"></span></button>`).join('');
- $('sel').style.gridTemplateColumns=`repeat(${Math.max(1,Math.min(3,a.ordenes.length))},minmax(0,1fr))`;
+ $('sel').hidden=a.ordenes.length<2;$('sel').style.gridTemplateColumns=`repeat(${Math.max(1,Math.min(3,a.ordenes.length))},minmax(0,1fr))`;
  $('sel').innerHTML=a.ordenes.map(x=>`<button data-o="${E(x.id)}" aria-pressed="${x.id===o.id}"><span class="tag ${x.lado==='Short'?'Short':'Long'}">${E(x.lado)}</span><b class="n">${E(x.nombre)}</b><span class="sm mu">${P(x.entrada)}</span></button>`).join('')||'<p class="card mu">Ahora no hay una operación clara en este par. Mejor esperar.</p>';
  $('par').textContent=`${par()} · ${a.nombre}`;
  const ts=Object.keys(HORAS).filter(t=>S.velas[a.id]?.[t]);if(!ts.includes(S.tf))S.tf=ts[0]||'4h';
@@ -218,13 +235,13 @@ function pinta(){const a=S.a;if(!a)return;const o=orden();S.o=o?.id;const old=o&
  const fila=(n,v,c='',s='')=>`<div class="f"><span>${n}${s?`<br><span class="sm mu">${s}</span>`:''}</span><b class="${c}">${n==='Cantidad'?N(v,k.uni?2:k.d):P(v)}</b><button data-c="${v}" data-n="${E(n)}" aria-label="Copiar ${E(n)}">${ico('cop')}</button></div>`;
  $('orden').innerHTML=!o?`<h2>Sin operación por ahora</h2><p class="mu" style="margin-top:8px">El análisis no encuentra una entrada con ventaja. En la próxima revisión se vuelve a mirar.</p>`:`<div class="head"><h2>${E(o.nombre)}</h2><span class="tag ${o.lado==='Short'?'Short':'Long'}">${E(o.lado)}</span></div><p class="note">${E(o.condicion)}</p><div class="kv"><span class="mu">Entrar desde</span><b>${fechaHora(desde(o))}</b></div><div class="kv"><span class="mu">Entrar hasta</span><b class="${old?'dn':''}">${fechaHora(hasta(o))}</b></div><p class="sm mu" style="margin-bottom:10px">Hora de Panamá. Si no se cumple la condición en ese plazo, no entres.${o.auto==='abierta'?' <b class="up">La condición ya se cumplió'+(o.activada?' el '+fechaHora(o.activada):'')+'.</b>':''}</p><p id="dist" hidden style="margin-bottom:12px"></p>${o.despues?`<p class="note"><b>Qué pasó después.</b> ${E(o.despues)}</p>`:''}`
  +fila('Entrada límite',o.entrada)+fila('Stop loss',o.sl,'dn')+o.tps.map((t,i)=>fila('Take profit '+(i+1),t.p,'up',`Cierra ${E(t.pct)} % · ${N(R(o,t.p),1)} a 1`)).join('')
- +(k.ej?`<div class="f" style="grid-template-columns:1fr"><span class="sm mu">Para copiar también la cantidad, pon tu capital en <a href="#riesgo" style="color:var(--cy)">Riesgo</a>.</span></div>`:k.q>0?fila('Cantidad',k.copia,'',k.uni?'En lotes o contratos':'En '+E(base())):'')
+ +(k.ej?`<div class="f" style="grid-template-columns:1fr"><span class="sm mu">Para copiar también la cantidad, pon tu capital en <a href="#riesgo" style="color:var(--cy)">Cuánto poner</a>.</span></div>`:k.q>0?fila('Cantidad',k.copia,'',k.uni?'En lotes o contratos':'En '+E(base())):'')
  +`<button class="go" id="cop1">Copiar orden completa</button><p class="sm mu" style="margin-top:12px">${E(o.motivo)}</p>`;
  riesgo();
- $('analisis').innerHTML=`<h2>Análisis</h2><p style="margin:8px 0 12px;max-width:68ch">${E(a.resumen)}</p><div class="ana"><div>`+a.marcos.map(m=>`<div class="tf"><b>${E(m.tf)}</b><b class="${m.tendencia==='Bajista'?'dn':m.tendencia==='Alcista'?'up':''}">${E(m.tendencia)}</b><p class="sm mu">${E(m.nota)}</p></div>`).join('')
+ $('analisis').innerHTML=`<h2>Análisis de ${E(a.nombre)}</h2><p style="margin:8px 0 12px;max-width:68ch">${E(a.resumen)}</p><div class="ana"><div>`+a.marcos.map(m=>`<div class="tf"><b>${E(m.tf)}</b><b class="${m.tendencia==='Bajista'?'dn':m.tendencia==='Alcista'?'up':''}">${E(m.tendencia)}</b><p class="sm mu">${E(m.nota)}</p></div>`).join('')
  +`<h3 style="margin:18px 0 6px">Niveles clave</h3>`+a.niveles.map(n=>`<div class="kv"><span>${E(n.tipo)}<br><span class="sm mu">${E(n.nota)}</span></span><b>${P(n.precio)}</b></div>`).join('')
  +`</div><div><h3 style="margin-top:10px">Qué puede pasar</h3><p class="sm mu">Probabilidades estimadas por Claude, no son una garantía.</p>`+a.escenarios.map(e=>`<div class="esc"><div><span>${E(e.nombre)}</span><span>${+e.prob} %</span></div><span class="bar"><i style="width:${+e.prob}%"></i></span><span class="sm mu">${E(e.nota)}</span></div>`).join('')+'</div></div>';
- if(WEB)mira();vivo();hist();dibuja()}
+ if(WEB)mira();vivo();hist();dibuja();yo()}
 
 const usd=()=>cot()==='USDT'?'USDT':'USD';
 function riesgo(){const o=orden();if(!o){$('rout').innerHTML='';return}const k=calc(o);$('lotl').hidden=!BROK[bk()][2];$('lott').textContent=`Unidades de ${base()} por lote o contrato`;if(document.activeElement!==$('lot'))$('lot').value=S.pref.lotes?.[kl()]||'';
@@ -279,7 +296,7 @@ $('g').addEventListener('pointermove',mov);$('g').addEventListener('pointerdown'
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.par){S.a=S.an.find(x=>x.id===d.par);S.o=null;pinta();cargaVelas()}else if(d.o){S.o=d.o;pinta()}else if(d.t){S.tf=d.t;pinta()}else if(d.v&&b.closest('#vista')){S.vista=d.v;pinta()}else if(d.c)copiar(d.c,`${d.n}: ${d.c} copiado`);
  else if(b.id==='cop1'||b.id==='cop2'){if(S.a)copiaOrden()}
- else if(d.ir){const[a,o]=d.ir.split('|');S.a=S.an.find(x=>x.id===a);S.o=o;pinta();cargaVelas();$('grafica').scrollIntoView()}});
+ else if(d.ir){const[a,o]=d.ir.split('|');S.a=S.an.find(x=>x.id===a)||S.a;S.o=o;pinta();cargaVelas();location.hash='#operar';scrollTo(0,0)}});
 $('filas').addEventListener('change',async e=>{const k=e.target.dataset.k,antes=S.seg[k],v=e.target.value;e.target.blur();S.seg[k]=v;hist();
  if(WEB){try{localStorage.setItem('base-trading-seguimiento',JSON.stringify(S.seg));toast('Guardado en este navegador')}catch{toast('No se pudo guardar.')}return}
  try{await S.db.doc('seguimiento/'+k).set({estado:v,cambiado:new Date().toISOString()});toast('Estado guardado')}catch{antes?S.seg[k]=antes:delete S.seg[k];hist();toast('No se pudo guardar. Inténtalo de nuevo.')}});
@@ -289,8 +306,12 @@ const ponPref=p=>{S.pref={cap:p.cap||'',rsk:p.rsk||'',lev:p.lev||'',brk:p.brk||'
 try{ponPref(JSON.parse(localStorage.getItem(LS))||{})}catch{}
 for(const i of['cap','rsk','lev','brk','lot'])$(i).addEventListener('input',()=>{if(i==='lot'){if(!S.a)return;S.pref.lotes={...S.pref.lotes,[kl()]:$(i).value}}else S.pref[i]=$(i).value;try{localStorage.setItem(LS,JSON.stringify(S.pref))}catch{}
  if(S.a)pinta();clearTimeout(gt);gt=setTimeout(()=>{if(S.db&&uid)S.db.doc('data/users/'+uid+'/riesgo').set({...S.pref}).catch(()=>{})},700)});
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)document.querySelectorAll('#side a,#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+x.target.id))}),{rootMargin:'-30% 0px -60%'});
-['grafica','orden','analisis','riesgo','historial','ayuda'].forEach(i=>io.observe($(i)));
+const RUTA={grafica:'operar',orden:'operar',riesgo:'operar',historial:'progreso',mejorar:'ayuda'};let vista='';
+function ve(){const h=location.hash.slice(1),v=RUTA[h]||(document.querySelector(`.vw[data-vw="${CSS.escape(h)}"]`)?h:'inicio');
+ document.querySelectorAll('.vw').forEach(e=>e.hidden=e.dataset.vw!==v);$('pares').hidden=!['operar','analisis'].includes(v);
+ document.querySelectorAll('#side a,#nav a').forEach(a=>{const x=a.hash==='#'+v;a.classList.toggle('on',x);x?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ if(RUTA[h]&&$(h)?.offsetParent)$(h).scrollIntoView();else if(vista!==v)scrollTo(0,0);vista=v;if(v==='operar'&&S.a)dibuja();if(v==='progreso')curva();if(v==='ayuda')$('log').scrollTop=1e9}
+addEventListener('hashchange',ve);
 
 let mirando,para,hover=false;$('g').addEventListener('pointerenter',()=>hover=true);$('g').addEventListener('pointerleave',()=>hover=false);
 // watchTool nunca pide permiso al usuario; callTool sí. Por eso el botón usa callTool y luego se reanuda la vigilancia
@@ -317,7 +338,7 @@ async function cgPide(){if(S.pide)return;S.pide=true;vivo();let ok=false;
  S.pide=false;vivo();if(ok)enVivo(true)}
 $('cgb').addEventListener('click',cgPide);setInterval(()=>S.a&&vivo(),60000);
 const recibe=l=>{S.an=l.filter(a=>Array.isArray(a.ordenes)&&a.simbolo).sort((a,b)=>a.fecha<b.fecha?1:-1);if(!S.an.length){$('carga').textContent='Todavía no hay análisis. Manda a Claude la captura de un gráfico y aparecerá aquí.';return}
- S.a=S.an.find(a=>a.id===S.a?.id)||S.an.find(a=>a.coingecko==='bitcoin')||S.an[0];pinta();cargaVelas();ult().forEach(a=>cargaVelas(a.id));enVivo();if(!recibe.ya){recibe.ya=1;if(/^#[a-z]+$/.test(location.hash))setTimeout(()=>$(location.hash.slice(1))?.scrollIntoView(),300)}};
+ S.a=S.an.find(a=>a.id===S.a?.id)||S.an.find(a=>a.coingecko==='bitcoin')||S.an[0];pinta();cargaVelas();ult().forEach(a=>cargaVelas(a.id));enVivo();if(!recibe.ya){recibe.ya=1;ve()}};
 const mete=v=>{(S.velas[v.analisis]??={})[v.tf]=v};
 const subs={};
 function cargaVelas(id=S.a?.id){if(!S.db||!id||subs[id])return;subs[id]=1;S.db.collection('velas').where('analisis','==',id).onSnapshot(s=>{s.docs.forEach(d=>mete(d.data()));if(S.a?.id===id)pinta();else vivo()},()=>{delete subs[id]})}
@@ -340,20 +361,109 @@ function kraken(){if(K.ws&&K.ws.readyState<2)return mira();const ys=[...new Set(
 if(WEB){setInterval(()=>{const w=K.ws;if(w?.readyState===1){if(Date.now()-K.msg>45e3){K.ok=false;w.onclose=null;w.close();K.ws=null;kraken()}else w.send('{"method":"ping"}')}},2e4);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!K.ws||K.ws.readyState>1)kraken();datosWeb();if(S.a){vivo();dibuja(cursor)}}});setInterval(()=>{if(!document.hidden)datosWeb()},12e4)}
 async function respaldo(){if(S.an.length)return;if(WEB&&await datosWeb())return;try{const l=await(await fetch('respaldo.json')).json();if(S.an.length)return;l.filter(x=>x.path.startsWith('velas/')).forEach(x=>mete(x.data));recibe(l.filter(x=>x.path.startsWith('analisis/')).map(x=>({...x.data,id:x.path.slice(9)})));if(WEB)kraken()}catch{$('carga').textContent='No se pudo cargar el análisis. Recarga la página.'}}
-// Buzón: los dos formularios llegan a un Formulario de Google, sin cuenta. Las respuestas publicadas salen de respuestas.json
+// ---- Lo de cada persona: nombre, órdenes copiadas y chat. Vive en este aparato ----
+const lee=(k,d)=>{try{return JSON.parse(localStorage.getItem('base-trading-'+k))??d}catch{return d}},pon=(k,v)=>{try{localStorage.setItem('base-trading-'+k,JSON.stringify(v));return true}catch{return false}};
+const Y={n:lee('perfil',{}).n||'',mias:lee('mias',[]),chat:lee('chat',[])};
+const buscaO=k=>{const[a,o]=k.split('__'),x=S.an.find(q=>q.id===a);return x?{a:x,o:x.ordenes.find(q=>q.id===o)}:{}};
+const deAn=(a,o)=>({k:clave(a,o),t:Date.now(),nombre:a.nombre,simbolo:a.simbolo,dec:a.decimales??0,titulo:o.nombre,lado:o.lado,entrada:o.entrada,sl:o.sl,tps:o.tps,hasta:hasta(o,a)});
+function anota(a,o){const k=clave(a,o);if(Y.mias.some(m=>m.k===k))return;Y.mias.unshift(deAn(a,o));pon('mias',Y.mias);yo()}
+// Lo que alguien ya había marcado en el historial antiguo pasa a sus órdenes
+function migra(){if(migra.ya||!S.an.length)return;migra.ya=1;const v=lee('seguimiento',null);if(!v)return;for(const k in v){const{a,o}=buscaO(k);if(o&&!Y.mias.some(m=>m.k===k))Y.mias.push({...deAn(a,o),t:+new Date(a.fecha),est:v[k]})}
+ if(pon('mias',Y.mias))try{localStorage.removeItem('base-trading-seguimiento')}catch{}}
+const est=m=>{if(m.est)return m.est;const o=buscaO(m.k).o,e=o?.auto||m.auto;return e&&e!=='pendiente'?e:Date.now()>m.hasta?'caducada':'pendiente'};
+const rMia=m=>{const e=num(m.real)||m.entrada;return e===m.sl?null:rTotal({...m,entrada:e},est(m))};
+const EST={pendiente:'Esperando entrada',abierta:'Abierta',sl:'Tocó el stop loss',tp1:'Llegó a TP1',tp2:'Llegó a TP2',tp3:'Llegó a TP3',cancelada:'No entré',caducada:'Caducó sin entrar'};
+const conR=r=>r==null?'':(r>0?'+':r<0?'−':'')+N(Math.abs(r),1)+' R',cR=r=>r>0?'up':r<0?'dn':'mu';
+const tag=l=>`<span class="tag ${l==='Short'?'Short':'Long'}">${E(l)}</span>`;
+const pasoSL=(a,o)=>{const p=viv(a)?.p;return !!p&&(o.lado==='Short'?p>=o.sl:p<=o.sl)},sirven=()=>ult().flatMap(a=>a.ordenes.filter(o=>!fuera(o,a)&&!pasoSL(a,o)).map(o=>({a,o})));
+let firma='';
+function yo(){if(!S.an.length)return;migra();for(const m of Y.mias){const x=buscaO(m.k).o?.auto;if(x&&x!==m.auto){m.auto=x;yo.g=1}}if(yo.g){yo.g=0;pon('mias',Y.mias)}
+ $('entrada').hidden=!!Y.n;$('saludo').hidden=!Y.n;$('hola').textContent='Hola, '+Y.n;
+ const R0=Y.mias.map(rMia).filter(x=>x!=null),g=R0.filter(x=>x>0).length,ab=Y.mias.filter(m=>['pendiente','abierta'].includes(est(m))).length,tot=R0.reduce((a,b)=>a+b,0);
+ const c=[['Órdenes copiadas',Y.mias.length,''],['En marcha',ab,''],['Ganadas',R0.length?`${g} de ${R0.length}`:'Sin cerrar',''],['Resultado',R0.length?conR(tot)||'0 R':'0 R',R0.length?cR(tot):'']].map(([t,v,k])=>`<div><span class="sm mu">${t}</span><b class="${k}">${v}</b></div>`).join('');
+ $('cif1').innerHTML=$('cif2').innerHTML=c;$('cif1').hidden=!Y.n&&!Y.mias.length;
+ const ah=sirven();$('ahora').innerHTML=ah.map(({a,o})=>`<button class="ord" data-ir="${E(a.id)}|${E(o.id)}"><b>${tag(o.lado)}${E(a.nombre)}</b><b class="der">${P(o.entrada,a)}</b><span class="sm mu">${o.auto==='abierta'?'La condición ya se cumplió':'Esperando su condición'}</span><span class="sm mu der">Hasta ${fechaHora(hasta(o,a))}</span></button>`).join('')||'<p class="mu vac">Ahora no hay ninguna orden para poner. Es mejor esperar a la próxima revisión.</p>';
+ $('ultimas').innerHTML=Y.mias.slice(0,4).map(m=>`<div class="ord"><b>${tag(m.lado)}${E(m.nombre)}</b><b class="der ${cR(rMia(m))}">${conR(rMia(m))}</b><span class="sm mu">${fechaHora(m.t)}</span><span class="sm mu der">${EST[est(m)]}</span></div>`).join('')||'<p class="mu vac">Todavía no has copiado ninguna. Abre una orden, pulsa «Copiar orden completa» y aparecerá aquí.</p>';
+ $('segui').hidden=!WEB||!Y.mias.length;
+ const f=JSON.stringify([Y.mias,Y.mias.map(est)]);if(f!==firma&&!$('mias').contains(document.activeElement)){firma=f;
+ $('mias').innerHTML=Y.mias.map((m,i)=>`<div class="m"><div><b>${tag(m.lado)} ${E(m.nombre)}</b><p class="sm mu">Copiada el ${fechaHora(m.t)}. Entrada ${N(m.entrada,m.dec)}, SL ${N(m.sl,m.dec)}</p></div><label>Cómo terminó<select data-mi="${i}">${Object.entries(EST).filter(([k])=>!/^tp/.test(k)||+k[2]<=m.tps.length).map(([k,v])=>`<option value="${k}"${k===est(m)?' selected':''}>${v}</option>`).join('')}</select></label><label>Tu precio de entrada<input data-mr="${i}" inputmode="decimal" value="${E(m.real||'')}" placeholder="${E(m.entrada)}"></label><span class="res ${cR(rMia(m))}">${conR(rMia(m))||'<span class="sm mu">Sin cerrar</span>'}</span><button class="q" data-mq="${i}" aria-label="Quitar esta orden de tu lista">×</button></div>`).join('')||'<p class="mu">Todavía no has copiado ninguna. Ve a Operar y pulsa «Copiar orden completa».</p>'}
+ curva()}
+function curva(){const L=Y.mias.filter(m=>rMia(m)!=null).sort((a,b)=>a.t-b.t),g=$('curva');$('evol').hidden=L.length<2;const W=g.clientWidth;if(L.length<2||!W)return;let z=0;const v=[0,...L.map(m=>z+=rMia(m))],lo=Math.min(...v),hi=Math.max(...v),X=i=>8+i*(W-80)/(v.length-1),Yy=n=>14+(hi-n)/((hi-lo)||1)*120,c=z>=0?'#1fcf8b':'#ff5c72';
+ g.innerHTML=`<path d="M8 ${Yy(0)}H${W-72}" stroke="#2a3d5e"/><polyline points="${v.map((n,i)=>X(i)+' '+Yy(n)).join(' ')}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>${v.map((n,i)=>`<circle cx="${X(i)}" cy="${Yy(n)}" r="4" fill="${c}"/>`).join('')}<text x="${W-62}" y="${Yy(z)+5}" fill="#eef4ff" style="font:700 14px Manrope,sans-serif">${conR(z)||'0 R'}</text>`;g.setAttribute('aria-label','Resultado acumulado: '+(conR(z)||'0 R'))}
+$('entrada').addEventListener('submit',e=>{e.preventDefault();const n=$('nom').value.trim();if(!n)return;Y.n=n;if(!pon('perfil',{n}))toast('Este navegador no deja guardar datos');yo()});
+$('cnom').addEventListener('click',()=>{$('nom').value=Y.n;Y.n='';yo();$('nom').focus()});
+$('mias').addEventListener('change',e=>{const d=e.target.dataset,i=d.mi??d.mr;if(i==null)return;const m=Y.mias[i];if(d.mi)m.est=e.target.value;else if(e.target.value.trim()&&!num(e.target.value))return toast('Escribe el precio solo con números');else m.real=e.target.value.trim();toast(pon('mias',Y.mias)?'Guardado':'No se pudo guardar');e.target.blur();firma='';yo()});
+$('mias').addEventListener('click',e=>{const i=e.target.closest('[data-mq]')?.dataset.mq;if(i==null)return;const[m]=Y.mias.splice(i,1);pon('mias',Y.mias);document.activeElement?.blur();firma='';yo();toast(`${m.lado} ${m.nombre} quitada de tu lista`)});
+
+// Buzón: llega a un Formulario de Google, sin cuenta. Las respuestas publicadas salen de respuestas.json
 const BZ='https://docs.google.com/forms/d/e/1FAIpQLSdiVnv9-xfzwXwiyiOPuFJtxTV-0HCvj2374fja6fjUazCPlw/formResponse';
-async function envia(f,tipo,msj,ok){const p=f.querySelector('[role=status]'),b=f.querySelector('.go'),d=new FormData(f);if(d.get('web'))return;p.className='sm mu';
+const manda=(tipo,msj,nombre='')=>fetch(BZ,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.2099465869':tipo,'entry.260873030':msj,'entry.1430228892':nombre}),signal:AbortSignal.timeout?.(15000)});
+async function envia(f,tipo,msj){const p=f.querySelector('[role=status]'),b=f.querySelector('.go'),d=new FormData(f);if(d.get('web'))return;p.className='sm mu';
  if(!msj.trim()){p.className='sm dn';p.textContent='Escribe o marca algo antes de enviar.';return}
  b.disabled=true;p.textContent='Enviando…';
- try{await fetch(BZ,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.2099465869':tipo,'entry.260873030':msj.trim(),'entry.1430228892':(d.get('nombre')||'').trim()}),signal:AbortSignal.timeout?.(15000)});f.reset();p.className='sm up';p.textContent=ok}
- catch{p.className='sm dn';p.textContent='No se pudo enviar. Revisa tu conexión y vuelve a pulsar el botón; tu texto sigue aquí.'}
- setTimeout(()=>b.disabled=false,3000)}
-async function respuestas(){try{const x=await fetch('respuestas.json?t='+Math.floor(Date.now()/6e4),{cache:'no-store'});if(!x.ok)return;const l=await x.json();if(l.length)$('qas').innerHTML=l.slice(0,50).map(q=>`<div class="qa"><b>${E(q.p)}</b><p>${E(q.r)}</p><span class="sm mu">${fecha(q.f)}</span></div>`).join('')}catch{}}
+ try{await manda(tipo,msj.trim(),(d.get('nombre')||'').trim());pon('opinion',Date.now());f.remove();toast('Opinión enviada. ¡Gracias por ayudar!')}
+ catch{p.className='sm dn';p.textContent='No se pudo enviar. Revisa tu conexión y vuelve a pulsar el botón; tu texto sigue aquí.';b.disabled=false}}
+$('bseg').addEventListener('click',async()=>{const b=$('bseg'),e=$('eseg');b.disabled=true;e.textContent='Enviando…';
+ try{await manda('Seguimiento de órdenes',Y.mias.slice(0,40).map(m=>`${m.k} · ${m.lado} · prevista ${m.entrada} · real ${m.real||'sin indicar'} · ${est(m)}${m.est?' (marcado a mano)':''}`).join('\n'));e.textContent='Enviado. ¡Gracias!'}catch{e.textContent='No se pudo enviar. Inténtalo de nuevo.'}setTimeout(()=>b.disabled=false,4000)});
+
+// ---- Chat: contesta con los datos de la página; lo que no sabe va al buzón ----
+const plano=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[¿?¡!.,;:]/g,' ').replace(/\s+/g,' ').trim();
+const PARES={BTCUSDT:/\b(bitcoin|btc|bitcoins)\b/,ETHUSDT:/\b(ethereum|eth|ether|etherium)\b/,SOLUSDT:/\b(solana|sol)\b/,XRPUSDT:/\b(xrp|ripple)\b/,EURUSD:/\b(euro|euros|eur|eurusd)\b/,GBPUSD:/\b(libra|libras|gbp|gbpusd)\b/};
+const GLOS=[[/stop ?loss|\bsl\b|\bstop\b/,'El stop loss es el precio al que la orden se cierra sola si el mercado va en tu contra. Limita lo que puedes perder. Ponlo siempre al abrir la orden.'],
+[/take ?profit|\btp ?\d?\b|objetivo/,'El take profit es el precio al que la orden se cierra sola con ganancia. TP1 es el primer objetivo y TP2 el segundo: en cada uno se cierra una parte.'],
+[/\blong\b|\blargo\b/,'Long es comprar: ganas si el precio sube.'],[/\bshort\b|\bcorto\b/,'Short es vender primero: ganas si el precio baja.'],
+[/orden limite|entrada limite|\blimite\b/,'Una orden límite espera a que el precio llegue al número que pones. Si no llega, no se abre y no pierdes nada.'],
+[/apalanca|palanca/,'El apalancamiento te deja mover más dinero del que pones. También agranda las pérdidas, y si te pasas el bróker cierra tu posición. Con poca experiencia, mejor bajo.'],
+[/\b1 ?r\b|\bresultado en r\b|\ben r\b|ganancia por riesgo/,'R es lo que arriesgas en una orden. Si arriesgas 10 dólares y ganas 20, eso es +2 R. Si toca el stop loss, es −1 R.'],
+[/soporte/,'Un soporte es una zona donde el precio suele frenar al bajar, porque ahí aparecen compradores.'],[/resistencia/,'Una resistencia es una zona donde el precio suele frenar al subir, porque ahí aparecen vendedores.'],
+[/\bma ?\d*\b|media movil|medias moviles/,'MA7 y MA28 son medias: el precio medio de las últimas 7 y 28 velas. Si el precio va por encima, suele haber fuerza al alza; por debajo, a la baja.'],
+[/\bvelas?\b/,'Cada vela resume un periodo: dónde abrió el precio, dónde cerró, el máximo y el mínimo. Verde es que subió y roja que bajó.'],
+[/15m|\b1h\b|\b4h\b|\b1d\b|temporalidad/,'Es lo que dura cada vela: 15 minutos, 1 hora, 4 horas o 1 día. Las largas muestran la tendencia y las cortas el momento de entrar.'],
+[/prediccion|linea blanca|punteada/,'La línea blanca punteada muestra el camino que espera el análisis. Es un dibujo orientativo, no una garantía.'],
+[/\blotes?\b|contratos?/,'Un lote es la unidad con la que algunos brókeres miden la cantidad. Mira en tu bróker cuánto trae y escríbelo en Operar, en «Cuánto poner».'],
+[/\bbroker\b|kraken/,'El bróker es la empresa donde pones las órdenes con tu dinero. Esta página no se conecta con tu bróker: tú copias la orden y la pones allí. Los precios en vivo son de Kraken y pueden variar un poco de los de tu bróker.'],
+[/condicion/,'La condición es lo que tiene que pasar antes de entrar, por ejemplo que una vela cierre por encima de un precio. Si no pasa dentro del plazo, no se entra.']];
+const hora1=()=>{const h=+new Date().toLocaleString('en-US',{timeZone:TZ,hour:'2-digit',hourCycle:'h23'}),n=[7,11,15,19,23].find(x=>x>h);return n?`hoy sobre las ${n}:00`:'mañana sobre las 7:00'};
+const precio=a=>{const l=viv(a);return l?`${a.nombre} está en ${P(l.p,a)}.`:`El último precio guardado de ${a.nombre} es ${P(ultVela(a)?.p??a.precio,a)}.`};
+function dice(a,o){const c=`${o.lado} en ${P(o.entrada,a)}`;if(FIN[o.auto])return`${a.nombre}, ${c}: ya no sirve, ${FIN[o.auto]}.`;if(pasoSL(a,o))return`${a.nombre}, ${c}: ya no sirve, el precio pasó su stop loss.`;if(vieja(o,a))return`${a.nombre}, ${c}: caducó el ${fechaHora(hasta(o,a))}.`;
+ return`${a.nombre}, ${c}: sigue vigente hasta el ${fechaHora(hasta(o,a))}.\nStop loss ${P(o.sl,a)}, objetivos ${o.tps.map(t=>P(t.p,a)).join(' y ')}.\n${o.auto==='abierta'?'Su condición ya se cumplió. Si no entraste entonces, no corras detrás del precio.':o.condicion}`}
+function ordenes(a){if(a){const v=a.ordenes.map(o=>dice(a,o)),ant=S.an.filter(x=>x.simbolo===a.simbolo&&x!==a).flatMap(x=>x.ordenes.map(o=>({x,o}))).find(z=>['sl','tp1','tp2','tp3'].includes(z.o.auto));
+  return[precio(a),v.length?v.join('\n\n'):'Ahora no hay ninguna orden en este par. Lo mejor es esperar.',ant?'La anterior: '+dice(ant.x,ant.o):''].filter(Boolean).join('\n\n')}
+ const s=sirven();return s.length?`${s.length===1?'Ahora sirve una sola orden':`Ahora sirven ${s.length} órdenes`}:\n\n${s.map(z=>dice(z.a,z.o)).join('\n\n')}\n\nLas que no salen aquí ya se cerraron o caducaron. No las pongas.`:'Ahora no sirve ninguna orden. Las anteriores ya se cerraron o caducaron. Espera a la próxima revisión, '+hora1()+'.'}
+function responde(t){const q=plano(t),s=Object.keys(PARES).find(k=>PARES[k].test(q)),a=s&&ult().find(x=>x.simbolo===s),h=(...r)=>r.some(x=>x.test(q)),def=h(/que (es|son|significa|quiere decir)|significa|explica|no entiendo|para que (sirve|es)|como funciona/);
+ if(h(/pagina|boton|grafica no|no (me )?(carga|deja|abre)|error|formulario/))return null;
+ if(def){const g=GLOS.filter(x=>x[0].test(q)).slice(0,2);if(g.length)return g.map(x=>x[1]).join('\n\n')}
+ if(h(/como (se )?(copi|pong|pon|met|us|hag|entr|abr)\w*/)&&!a)return'1. En Operar, elige el par y mira la orden.\n2. Comprueba que sigue vigente y espera su condición.\n3. Pulsa «Copiar orden completa».\n4. En tu bróker, crea una orden límite con esa entrada, el stop loss y los take profit.\n\nLa orden queda guardada en Progreso.';
+ if(h(/garanti|segur[oa]s?\b|voy a ganar|100 ?%|sin perder/))return'No hay ninguna orden segura. Son análisis con probabilidades y muchas veces fallan. Usa siempre el stop loss y arriesga solo lo que puedas perder.';
+ if(h(/cuanto (dinero )?(pong|met|inv|arrie|debo)|cantidad|cuanta plata|capital/))return'En Operar, en «Cuánto poner», escribe tu capital y el riesgo. La página calcula la cantidad para que, si toca el stop loss, pierdas solo ese porcentaje. No puedo decirte cuánto dinero usar: depende de tu situación.';
+ if(h(/mis ordenes|mi progreso|cuanto (llevo|he ganado|gane)|mi resultado/)){const r=Y.mias.map(rMia).filter(x=>x!=null);return Y.mias.length?`Has copiado ${Y.mias.length}. Cerradas: ${r.length}, ganadas: ${r.filter(x=>x>0).length}. Resultado: ${conR(r.reduce((x,y)=>x+y,0))||'0 R'}.\nTodo está en Progreso.`:'Todavía no has copiado ninguna orden. Cuando pulses «Copiar orden completa» quedará guardada en Progreso.'}
+ if(h(/cuando (se )?(actualiz|revis|hay|sale|sal)|proxima revision|a que hora|cada cuanto/)&&!a)return`El mercado se revisa a las 7:00, 11:00, 15:00, 19:00 y 23:00, hora de Panamá. La próxima es ${hora1()}. Los precios se mueven en vivo todo el tiempo.`;
+ if(h(/\borden(es)?\b|entr(ar|o)\b|compr(ar|o)\b|vend(er|o)\b|operacion|\bsirven?\b|abierta|vigente|senal|que hago|recomiend|\blong\b|\bshort\b/))return ordenes(a)+(h(/debo|deberia|recomiend|que hago|\bcompro\b|\bvendo\b|\bentro\b/)?'\n\nLa decisión es tuya: esto es un análisis, no un consejo de inversión.':'');
+ if(a&&h(/analisis|tendencia|sub|baj|prediccion|va a|futuro|como (va|esta|ves)|que (tal|pasa)|por que/))return`${precio(a)}\n\n${a.resumen}\n\nLo más probable según el análisis: ${[...a.escenarios].sort((x,y)=>y.prob-x.prob)[0]?.nombre} (${[...a.escenarios].sort((x,y)=>y.prob-x.prob)[0]?.prob} %).`;
+ if(h(/precio|cuanto (esta|vale|cuesta)|cotiza/)||a&&q.split(' ').length<=3)return a?precio(a):ult().map(precio).join('\n');
+ const g=q.split(' ').length<=4&&GLOS.find(x=>x[0].test(q));if(g)return g[1];
+ if(h(/^(hola|buenas|buenos dias|buenas (tardes|noches)|hey|que tal)( \w+)?$/))return'Hola. Pregúntame por un par, por las órdenes que sirven ahora o por una palabra que no entiendas.';
+ if(h(/^(muchas )?gracias|^(ok|vale|listo|perfecto)$/))return'De nada. Aquí estoy si te surge otra duda.';
+ return null}
+const INI='Hola. Puedo decirte cómo va cada par, qué órdenes sirven ahora y qué significa cada palabra.',SUG=['¿Qué órdenes sirven ahora?','¿Cómo va Bitcoin?','¿Qué es el stop loss?','¿Cómo copio una orden?'];
+function log(){$('log').innerHTML=[{t:INI},...Y.chat].map(m=>`<div class="b${m.yo?' yo':''}">${m.cl?'<small>Claude</small>':''}${E(m.t)}</div>`).join('');$('log').scrollTop=1e9}
+const di=m=>{Y.chat.push(m);Y.chat=Y.chat.slice(-80);pon('chat',Y.chat);log()};
+async function pregunta(t){t=t.trim();if(!t)return;di({yo:1,t});let r=null;try{r=S.an.length?responde(t):null}catch{}
+ if(r)return setTimeout(()=>di({t:r}),350);
+ if(!WEB)return di({t:'Esa no la sé contestar. Pregúntasela a Claude en el chat.'});
+ const ref=Math.random().toString(36).slice(2,8);
+ try{await manda('Pregunta',`${t}\n[ref ${ref}]`);di({t:`Esa no la sé contestar bien, así que se la pasé a Claude. Su respuesta saldrá aquí mismo después de la próxima revisión, ${hora1()}.`,ref})}
+ catch{di({t:'No pude enviar tu pregunta. Revisa tu conexión y vuelve a escribirla.'})}}
+$('fchat').addEventListener('submit',e=>{e.preventDefault();const t=$('preg').value;$('preg').value='';pregunta(t)});
+$('sug').innerHTML=SUG.map(x=>`<button type="button">${x}</button>`).join('');$('sug').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pregunta(b.textContent)});log();
+async function respuestas(){try{const x=await fetch('respuestas.json?t='+Math.floor(Date.now()/6e4),{cache:'no-store'});if(!x.ok)return;const l=await x.json();
+ for(const q of l){const p=q.id&&Y.chat.find(m=>m.ref===q.id);if(p){delete p.ref;const y=Y.chat[Y.chat.indexOf(p)-1];di({cl:1,t:(y?.yo?`Sobre «${y.t}»:\n`:'')+q.r})}}
+ $('respuestas').hidden=!l.length;$('qas').innerHTML=l.slice(0,50).map(q=>`<div class="qa"><b>${E(q.p)}</b><p>${E(q.r)}</p><span class="sm mu">${fecha(q.f)}</span></div>`).join('')}catch{}}
+if(WEB&&lee('opinion'))$('mejorar').remove();if(!WEB)$('mejorar')?.remove();
 if(WEB){document.querySelectorAll('[data-web]').forEach(e=>e.hidden=false);respuestas();setInterval(()=>{if(!document.hidden)respuestas()},3e5);
- $('fduda').addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=new FormData(f);envia(f,d.get('tipo'),d.get('msj'),'Mensaje enviado. ¡Gracias!')});
- $('mejorar').addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=new FormData(f);
-  envia(f,'Opinión sobre la página',[['Nota',d.get('nota')&&d.get('nota')+' de 5'],['¿Se entienden las órdenes?',d.get('claro')],['Más útil',d.getAll('util').join(', ')],['La usa en',d.get('donde')],['Cambiaría',d.get('cambio')],['Confundió o falló',d.get('fallo')],['Otros pares',d.get('pares')]].filter(x=>x[1]?.trim()).map(x=>x.join(': ')).join('\n'),'Opinión enviada. ¡Gracias por ayudar!')})}
-if(WEB){S.edita=true;try{S.seg=JSON.parse(localStorage.getItem('base-trading-seguimiento'))||{}}catch{}}
+ $('mejorar')?.addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=new FormData(f);
+  envia(f,'Opinión sobre la página',[['Nota',d.get('nota')&&d.get('nota')+' de 5'],['¿Se entienden las órdenes?',d.get('claro')],['Más útil',d.getAll('util').join(', ')],['La usa en',d.get('donde')],['Cambiaría',d.get('cambio')],['Confundió o falló',d.get('fallo')],['Otros pares',d.get('pares')]].filter(x=>x[1]?.trim()).map(x=>x.join(': ')).join('\n'))})}
+
 (async()=>{const t=setTimeout(respaldo,6000);const db=window.claude?.use?await claude.use('db').catch(()=>null):null;
  if(!db){clearTimeout(t);return respaldo()}
  S.db=db;db.collection('analisis').onSnapshot(s=>{if(!s.docs.length&&s.metadata?.fromCache)return;clearTimeout(t);recibe(s.docs.map(d=>({...d.data(),id:d.id})))},()=>{clearTimeout(t);respaldo()});
