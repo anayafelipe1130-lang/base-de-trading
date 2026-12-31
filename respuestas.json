@@ -1,7 +1,7 @@
 [
  {
   "p": "¿La orden que sale abierta es la de antes, que ya no funciona, o sirve?",
-  "r": "La de antes ya no sirve: el Short de Bitcoin en 48.950 tocó su stop loss el 30 de diciembre, y el Long en 49.250 se retiró sin entrar. La orden de Bitcoin que sale abierta ahora es otra: el Long en 50.650, que entró en la mañana del 31 de diciembre, con stop loss en 49.850 y objetivos en 51.600 y 52.400. Abierta quiere decir que ya entró. Mira en la página si sigue abierta antes de usarla.",
-  "f": "2026-12-31T12:15:00Z"
+  "r": "Ya no sirve. El Short de Bitcoin en 48.950 tocó su stop loss el 30 de diciembre, y el Long en 50.650 que vino después tocó el suyo, en 49.850, el 31 de diciembre. Desde esa mañana no quedó ninguna orden de Bitcoin abierta. Cuando haya una nueva saldrá en la página con su fecha y hora de vigencia: usa solo las que estén vigentes.",
+  "f": "2026-12-31T16:20:00Z"
  }
 ]
