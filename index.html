@@ -83,6 +83,16 @@ td button{border:0;background:none;padding:10px 0;font-weight:700;text-align:lef
 @keyframes lat{0%{box-shadow:0 0 0 0 #1fcf8b99}100%{box-shadow:0 0 0 9px #1fcf8b00}}
 .price{transition:color .5s}.price.sube{color:var(--up);transition:none}.price.baja{color:var(--dn);transition:none}
 @media(prefers-reduced-motion:reduce){#punto.on{animation:none}}
+#ayuda{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}#respuestas{grid-column:1/-1}
+#ayuda form{display:grid;gap:14px}#ayuda form>p{margin-top:-8px}#ayuda .go{margin:0}#ayuda .go:disabled{opacity:.6}
+textarea{font:inherit;font-size:16px;color:var(--ink);width:100%;min-height:92px;border-radius:11px;border:1px solid #2a3d5e;background:#070c17;padding:10px 11px;resize:vertical}
+fieldset{border:0;padding:0;margin:0}legend{padding:0;font-size:13px;color:var(--mu);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative;display:block;color:var(--ink);font-size:15px}.chips input{position:absolute;inset:0;opacity:0;min-height:0;height:100%;margin:0;cursor:pointer}
+.chips span{display:grid;place-items:center;min-height:44px;min-width:44px;padding:0 14px;border:1px solid #2a3d5e;border-radius:11px;background:#070c17}
+.chips input:checked+span{border-color:var(--cy);background:#123d52;color:#9ff0ff}.chips input:focus-visible+span{outline:2px solid var(--cy);outline-offset:2px}
+.trampa{position:absolute;left:-9999px}.qa{border-top:1px solid var(--ln);padding:12px 0;max-width:75ch;overflow-wrap:anywhere}.qa p{white-space:pre-line}.qa b{display:block;margin-bottom:4px}
+#top a:not([hidden])+.tag{display:none}#top a{display:inline-flex;align-items:center;min-height:44px;color:var(--cy);font-weight:700;text-decoration:none}
+@media(max-width:900px){#ayuda{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1" y2="1"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs>
 <symbol id="s-logo" viewBox="0 0 34 34"><path d="M7 4v26M7 9h0" stroke="url(#lg)" stroke-width="2"/><rect x="3" y="9" width="8" height="14" rx="2" fill="url(#lg)"/><path d="M17 8v22" stroke="url(#lg)" stroke-width="2"/><rect x="13" y="14" width="8" height="11" rx="2" fill="url(#lg)"/><path d="M27 3v20" stroke="url(#lg)" stroke-width="2"/><rect x="23" y="6" width="8" height="12" rx="2" fill="url(#lg)"/></symbol>
@@ -91,12 +101,13 @@ td button{border:0;background:none;padding:10px 0;font-weight:700;text-align:lef
 <symbol id="s-ana" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M8 11h6M11 8v6"/></symbol>
 <symbol id="s-rie" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
 <symbol id="s-his" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="s-msj" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/></symbol>
 <symbol id="s-cop" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h8"/></symbol></svg>
 <div id="app">
 <nav id="side" aria-label="Secciones"><div class="logo"><svg><use href="#s-logo"/></svg><span>Base de trading</span></div>
-<a href="#grafica" class="on" aria-label="Gráfica"><svg class="i"><use href="#s-graf"/></svg><span>Gráfica</span></a><a href="#orden" aria-label="Orden"><svg class="i"><use href="#s-ord"/></svg><span>Orden</span></a><a href="#analisis" aria-label="Análisis"><svg class="i"><use href="#s-ana"/></svg><span>Análisis</span></a><a href="#riesgo" aria-label="Riesgo"><svg class="i"><use href="#s-rie"/></svg><span>Riesgo</span></a><a href="#historial" aria-label="Historial"><svg class="i"><use href="#s-his"/></svg><span>Historial</span></a>
+<a href="#grafica" class="on" aria-label="Gráfica"><svg class="i"><use href="#s-graf"/></svg><span>Gráfica</span></a><a href="#orden" aria-label="Orden"><svg class="i"><use href="#s-ord"/></svg><span>Orden</span></a><a href="#analisis" aria-label="Análisis"><svg class="i"><use href="#s-ana"/></svg><span>Análisis</span></a><a href="#riesgo" aria-label="Riesgo"><svg class="i"><use href="#s-rie"/></svg><span>Riesgo</span></a><a href="#historial" aria-label="Historial"><svg class="i"><use href="#s-his"/></svg><span>Historial</span></a><a href="#ayuda" data-web hidden aria-label="Preguntas"><svg class="i"><use href="#s-msj"/></svg><span>Preguntas</span></a>
 <footer>Análisis educativo. No es una recomendación de inversión.</footer></nav>
-<main><header id="top"><div class="logo"><svg><use href="#s-logo"/></svg>Base de trading</div><span class="tag" id="sesgo2"></span></header>
+<main><header id="top"><div class="logo"><svg><use href="#s-logo"/></svg>Base de trading</div><a href="#ayuda" data-web hidden>Preguntar</a><span class="tag" id="sesgo2"></span></header>
 <p id="rev" class="sm mu" hidden></p><p id="carga" class="mu">Cargando análisis…</p>
 <div id="todo" hidden style="display:contents">
 <div id="aviso" class="card" role="status" hidden></div>
@@ -112,7 +123,25 @@ td button{border:0;background:none;padding:10px 0;font-weight:700;text-align:lef
 </div><div class="col">
 <section id="orden" class="card"></section>
 <section id="riesgo" class="card"><h2>Riesgo</h2><p class="sm mu" id="rnota"></p><div class="fields"><label style="grid-column:1/-1">Bróker<select id="brk"></select></label><label id="lotl" style="grid-column:1/-1" hidden><span id="lott"></span><input id="lot" inputmode="decimal" placeholder="Míralo en tu bróker"></label><label>Capital USD<input id="cap" inputmode="decimal" placeholder="1000"></label><label>Riesgo %<input id="rsk" inputmode="decimal" placeholder="1"></label><label>Palanca x<input id="lev" inputmode="decimal" placeholder="3"></label></div><div id="rout"></div></section>
-</div></div></div></main></div>
+</div></div></div>
+<section id="ayuda" data-web hidden aria-label="Preguntas y opiniones">
+<form id="fduda" class="card"><h2>Preguntas y dudas</h2><p class="sm mu">Escribe lo que no entiendas o lo que quieras decirnos. No necesitas cuenta.</p>
+<label>¿De qué se trata?<select name="tipo"><option>Pregunta</option><option>Duda sobre una orden</option><option>Algo no funciona</option><option>Mensaje o idea</option></select></label>
+<label>Tu mensaje<textarea name="msj" maxlength="1500" required placeholder="Por ejemplo: ¿qué significa stop loss?"></textarea></label>
+<label>Tu nombre (opcional)<input name="nombre" maxlength="60" autocomplete="given-name"></label><input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="go">Enviar mensaje</button><p class="sm mu" role="status">La respuesta puede publicarse aquí abajo, sin tu nombre. No escribas contraseñas ni datos de tus cuentas.</p></form>
+<form id="mejorar" class="card"><h2>Ayúdanos a mejorar la página</h2><p class="sm mu">Tarda un minuto. Contesta solo lo que quieras.</p>
+<fieldset><legend>¿Qué te parece la página? 1 es muy mala y 5 es muy buena</legend><div class="chips"><label><input type="radio" name="nota" value="1"><span>1</span></label><label><input type="radio" name="nota" value="2"><span>2</span></label><label><input type="radio" name="nota" value="3"><span>3</span></label><label><input type="radio" name="nota" value="4"><span>4</span></label><label><input type="radio" name="nota" value="5"><span>5</span></label></div></fieldset>
+<fieldset><legend>¿Se entienden las órdenes para copiar?</legend><div class="chips"><label><input type="radio" name="claro" value="Sí"><span>Sí</span></label><label><input type="radio" name="claro" value="Más o menos"><span>Más o menos</span></label><label><input type="radio" name="claro" value="No"><span>No</span></label></div></fieldset>
+<fieldset><legend>¿Qué te resulta más útil? Puedes marcar varias</legend><div class="chips"><label><input type="checkbox" name="util" value="Gráfica en vivo"><span>Gráfica en vivo</span></label><label><input type="checkbox" name="util" value="Predicción"><span>Predicción</span></label><label><input type="checkbox" name="util" value="Órdenes"><span>Órdenes</span></label><label><input type="checkbox" name="util" value="Análisis"><span>Análisis</span></label><label><input type="checkbox" name="util" value="Riesgo"><span>Riesgo</span></label><label><input type="checkbox" name="util" value="Historial"><span>Historial</span></label></div></fieldset>
+<fieldset><legend>¿Dónde la usas más?</legend><div class="chips"><label><input type="radio" name="donde" value="Celular"><span>Celular</span></label><label><input type="radio" name="donde" value="Computadora"><span>Computadora</span></label><label><input type="radio" name="donde" value="Los dos"><span>Los dos</span></label></div></fieldset>
+<label>¿Qué cambiarías o añadirías primero?<textarea name="cambio" maxlength="1000"></textarea></label>
+<label>¿Algo te confundió o no funcionó?<textarea name="fallo" maxlength="1000"></textarea></label>
+<label>¿Qué otros pares te gustaría ver?<input name="pares" maxlength="200"></label>
+<label>Tu nombre (opcional)<input name="nombre" maxlength="60" autocomplete="given-name"></label><input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="go">Enviar opinión</button><p class="sm mu" role="status"></p></form>
+<div id="respuestas" class="card"><h2>Preguntas respondidas</h2><div id="qas" style="margin-top:10px"><p class="mu">Todavía no hay respuestas publicadas.</p></div></div>
+</section></main></div>
 <nav id="nav" aria-label="Secciones"><a href="#grafica" class="on"><svg class="i"><use href="#s-graf"/></svg>Gráfica</a><a href="#orden"><svg class="i"><use href="#s-ord"/></svg>Orden</a><button id="cop2" aria-label="Copiar la orden completa"><svg class="i"><use href="#s-cop"/></svg></button><a href="#riesgo"><svg class="i"><use href="#s-rie"/></svg>Riesgo</a><a href="#historial"><svg class="i"><use href="#s-his"/></svg>Historial</a></nav>
 <div id="toast" role="status"></div>
 <script>
@@ -261,7 +290,7 @@ try{ponPref(JSON.parse(localStorage.getItem(LS))||{})}catch{}
 for(const i of['cap','rsk','lev','brk','lot'])$(i).addEventListener('input',()=>{if(i==='lot'){if(!S.a)return;S.pref.lotes={...S.pref.lotes,[kl()]:$(i).value}}else S.pref[i]=$(i).value;try{localStorage.setItem(LS,JSON.stringify(S.pref))}catch{}
  if(S.a)pinta();clearTimeout(gt);gt=setTimeout(()=>{if(S.db&&uid)S.db.doc('data/users/'+uid+'/riesgo').set({...S.pref}).catch(()=>{})},700)});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)document.querySelectorAll('#side a,#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+x.target.id))}),{rootMargin:'-30% 0px -60%'});
-['grafica','orden','analisis','riesgo','historial'].forEach(i=>io.observe($(i)));
+['grafica','orden','analisis','riesgo','historial','ayuda'].forEach(i=>io.observe($(i)));
 
 let mirando,para,hover=false;$('g').addEventListener('pointerenter',()=>hover=true);$('g').addEventListener('pointerleave',()=>hover=false);
 // watchTool nunca pide permiso al usuario; callTool sí. Por eso el botón usa callTool y luego se reanuda la vigilancia
@@ -288,7 +317,7 @@ async function cgPide(){if(S.pide)return;S.pide=true;vivo();let ok=false;
  S.pide=false;vivo();if(ok)enVivo(true)}
 $('cgb').addEventListener('click',cgPide);setInterval(()=>S.a&&vivo(),60000);
 const recibe=l=>{S.an=l.filter(a=>Array.isArray(a.ordenes)&&a.simbolo).sort((a,b)=>a.fecha<b.fecha?1:-1);if(!S.an.length){$('carga').textContent='Todavía no hay análisis. Manda a Claude la captura de un gráfico y aparecerá aquí.';return}
- S.a=S.an.find(a=>a.id===S.a?.id)||S.an.find(a=>a.coingecko==='bitcoin')||S.an[0];pinta();cargaVelas();ult().forEach(a=>cargaVelas(a.id));enVivo()};
+ S.a=S.an.find(a=>a.id===S.a?.id)||S.an.find(a=>a.coingecko==='bitcoin')||S.an[0];pinta();cargaVelas();ult().forEach(a=>cargaVelas(a.id));enVivo();if(!recibe.ya){recibe.ya=1;if(/^#[a-z]+$/.test(location.hash))setTimeout(()=>$(location.hash.slice(1))?.scrollIntoView(),300)}};
 const mete=v=>{(S.velas[v.analisis]??={})[v.tf]=v};
 const subs={};
 function cargaVelas(id=S.a?.id){if(!S.db||!id||subs[id])return;subs[id]=1;S.db.collection('velas').where('analisis','==',id).onSnapshot(s=>{s.docs.forEach(d=>mete(d.data()));if(S.a?.id===id)pinta();else vivo()},()=>{delete subs[id]})}
@@ -311,6 +340,19 @@ function kraken(){if(K.ws&&K.ws.readyState<2)return mira();const ys=[...new Set(
 if(WEB){setInterval(()=>{const w=K.ws;if(w?.readyState===1){if(Date.now()-K.msg>45e3){K.ok=false;w.onclose=null;w.close();K.ws=null;kraken()}else w.send('{"method":"ping"}')}},2e4);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!K.ws||K.ws.readyState>1)kraken();datosWeb();if(S.a){vivo();dibuja(cursor)}}});setInterval(()=>{if(!document.hidden)datosWeb()},12e4)}
 async function respaldo(){if(S.an.length)return;if(WEB&&await datosWeb())return;try{const l=await(await fetch('respaldo.json')).json();if(S.an.length)return;l.filter(x=>x.path.startsWith('velas/')).forEach(x=>mete(x.data));recibe(l.filter(x=>x.path.startsWith('analisis/')).map(x=>({...x.data,id:x.path.slice(9)})));if(WEB)kraken()}catch{$('carga').textContent='No se pudo cargar el análisis. Recarga la página.'}}
+// Buzón: los dos formularios llegan a un Formulario de Google, sin cuenta. Las respuestas publicadas salen de respuestas.json
+const BZ='https://docs.google.com/forms/d/e/1FAIpQLSdiVnv9-xfzwXwiyiOPuFJtxTV-0HCvj2374fja6fjUazCPlw/formResponse';
+async function envia(f,tipo,msj,ok){const p=f.querySelector('[role=status]'),b=f.querySelector('.go'),d=new FormData(f);if(d.get('web'))return;p.className='sm mu';
+ if(!msj.trim()){p.className='sm dn';p.textContent='Escribe o marca algo antes de enviar.';return}
+ b.disabled=true;p.textContent='Enviando…';
+ try{await fetch(BZ,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.2099465869':tipo,'entry.260873030':msj.trim(),'entry.1430228892':(d.get('nombre')||'').trim()}),signal:AbortSignal.timeout?.(15000)});f.reset();p.className='sm up';p.textContent=ok}
+ catch{p.className='sm dn';p.textContent='No se pudo enviar. Revisa tu conexión y vuelve a pulsar el botón; tu texto sigue aquí.'}
+ setTimeout(()=>b.disabled=false,3000)}
+async function respuestas(){try{const x=await fetch('respuestas.json?t='+Math.floor(Date.now()/6e4),{cache:'no-store'});if(!x.ok)return;const l=await x.json();if(l.length)$('qas').innerHTML=l.slice(0,50).map(q=>`<div class="qa"><b>${E(q.p)}</b><p>${E(q.r)}</p><span class="sm mu">${fecha(q.f)}</span></div>`).join('')}catch{}}
+if(WEB){document.querySelectorAll('[data-web]').forEach(e=>e.hidden=false);respuestas();setInterval(()=>{if(!document.hidden)respuestas()},3e5);
+ $('fduda').addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=new FormData(f);envia(f,d.get('tipo'),d.get('msj'),'Mensaje enviado. ¡Gracias!')});
+ $('mejorar').addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=new FormData(f);
+  envia(f,'Opinión sobre la página',[['Nota',d.get('nota')&&d.get('nota')+' de 5'],['¿Se entienden las órdenes?',d.get('claro')],['Más útil',d.getAll('util').join(', ')],['La usa en',d.get('donde')],['Cambiaría',d.get('cambio')],['Confundió o falló',d.get('fallo')],['Otros pares',d.get('pares')]].filter(x=>x[1]?.trim()).map(x=>x.join(': ')).join('\n'),'Opinión enviada. ¡Gracias por ayudar!')})}
 if(WEB){S.edita=true;try{S.seg=JSON.parse(localStorage.getItem('base-trading-seguimiento'))||{}}catch{}}
 (async()=>{const t=setTimeout(respaldo,6000);const db=window.claude?.use?await claude.use('db').catch(()=>null):null;
  if(!db){clearTimeout(t);return respaldo()}
