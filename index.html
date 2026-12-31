@@ -82,7 +82,12 @@ h1{font-size:26px;font-weight:800;line-height:1.2;text-wrap:balance}h2{line-heig
 .lk{border:0;background:none;color:var(--cy);font-weight:700;padding:0;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
 .sec{border:1px solid #2f5f7c;background:#0d2233;color:#bff2ff;border-radius:12px;min-height:44px;padding:0 16px;font-weight:700}
 .cif{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--p);border:1px solid var(--ln);border-radius:16px}.cif div{padding:16px 18px}.cif div+div{border-left:1px solid var(--ln)}.cif b{display:block;font-size:24px;line-height:1.25;margin-top:2px}
-#entrada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:18px 40px;align-items:center;padding:28px;background:#0c2032;border-color:#23516e}#entrada .fe{display:grid;gap:10px}#entrada .fe>[hidden]{display:none}#entrada .fe .lk{justify-content:center}.bs{display:flex;flex-wrap:wrap;gap:0 18px}#modo button{flex:1}#hcon:empty,#eent:empty{display:none}.b.esp{color:var(--mu)}#entrada .go{margin:0}[hidden]{display:none!important}
+#entrada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:18px 40px;align-items:center;padding:28px;background:#0c2032;border-color:#23516e}#entrada .fe{display:grid;gap:10px}#entrada .fe>[hidden]{display:none}#entrada .fe .lk{justify-content:center}.bs{display:flex;flex-wrap:wrap;gap:0 18px}#modo button{flex:1}
+.tds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 18px;border:1px solid var(--ln);border-radius:12px}.tds div{padding:10px 14px}.tds div+div{border-left:1px solid var(--ln)}.tds b{display:block}
+.prs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.prs button{display:grid;grid-template-rows:auto 1fr auto auto;gap:8px;align-content:start;text-align:left;padding:14px;border:1px solid #2a3d5e;border-radius:14px;background:#070c17}.prs button[aria-pressed=true]{border-color:var(--cy);background:#0f2b3d}.prs .pc{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:20px}.prs .bar{display:block}.prs .no{font-weight:700}
+#merc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:10px}#merc button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-content:start;text-align:left;border:0;border-top:1px solid var(--ln);background:none;padding:14px 0}#merc .sm{grid-column:1/-1}
+@media(max-width:980px){#merc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:720px){#merc,.prs{grid-template-columns:minmax(0,1fr)}.tds div{padding:10px}}
+#hcon:empty,#eent:empty{display:none}.b.esp{color:var(--mu)}#entrada .go{margin:0}[hidden]{display:none!important}
 .ord{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--ln);background:none;padding:14px 0}.ord:last-child{padding-bottom:0}.ord .der{text-align:right}.ord b .tag{margin-right:8px}
 .vac{padding:14px 0 0}#ahora,#ultimas{margin-top:12px}
 #mias .m{border-top:1px solid var(--ln);padding:16px 0;display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr)) 90px 44px;gap:12px 16px;align-items:end}#mias .m>div:first-child{align-self:center}#mias .res{align-self:center;text-align:right;font-weight:800;font-size:18px}#mias .q{border:0;background:none;color:var(--mu);width:44px;height:44px;font-size:22px;border-radius:10px}#mias .q:hover{background:#12314a;color:var(--ink)}
@@ -130,6 +135,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <div id="saludo" class="enc" hidden><div><h1 id="hola"></h1></div><div class="bs"><button class="lk" id="ccta" hidden>Crear cuenta o entrar</button><button class="lk" id="cnom">Cambiar nombre</button><button class="lk" id="csal" hidden>Cerrar sesión</button></div></div>
 <div class="cif" id="cif1"></div>
 <p id="rev" class="mu" style="max-width:85ch" hidden></p>
+<section class="card"><h2>Cómo está el mercado</h2><p class="sm mu">La tendencia de cada par y lo más probable según el último análisis. Toca un par para ver sus tres predicciones.</p><div id="merc"></div></section>
 <div class="dos"><section class="card"><h2>Órdenes que sirven ahora</h2><div id="ahora"></div></section><section class="card"><div class="enc"><h2>Tus últimas órdenes</h2><a class="lk" href="#progreso" style="min-height:0">Ver todas</a></div><div id="ultimas"></div></section></div>
 </div>
 <section id="pares" aria-label="Elige un par"></section>
@@ -138,6 +144,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <section id="grafica" class="card"><div class="head"><div><h2><span id="par"></span> <span class="tag" id="sesgo2" style="margin-left:6px"></span></h2><div class="price" id="precio"></div><p class="sm mu"><i id="punto" hidden></i><span id="cuando"></span></p><div id="cg" hidden style="margin-top:8px;max-width:34ch"><p class="sm" id="cgt" role="status" style="margin-bottom:8px"></p><button id="cgb" class="go" style="width:auto;padding:10px 16px;min-height:44px">Activar precio en vivo</button></div></div>
 <div style="display:grid;gap:8px"><div class="seg" id="vista"><button data-v="hoy">Como está</button><button data-v="pred">Con predicción</button></div><div class="seg" id="tfs"></div></div></div>
 <p id="lec" class="sm mu"></p><svg id="g" role="img"></svg><div class="key sm mu" id="key"></div></section>
+<section id="preds" class="card" aria-label="Tendencia y predicciones"></section>
 </div><div class="pila"><section id="orden" class="card"></section>
 <section id="riesgo" class="card"><h2>Cuánto poner</h2><p class="sm mu" id="rnota"></p><div class="fields"><label style="grid-column:1/-1">Bróker<select id="brk"></select></label><label id="lotl" style="grid-column:1/-1" hidden><span id="lott"></span><input id="lot" inputmode="decimal" placeholder="Míralo en tu bróker"></label><label>Capital USD<input id="cap" inputmode="decimal" placeholder="1000"></label><label>Riesgo %<input id="rsk" inputmode="decimal" placeholder="1"></label><label>Palanca x<input id="lev" inputmode="decimal" placeholder="3"></label></div><div id="rout"></div></section>
 </div></div></div>
@@ -238,10 +245,10 @@ function pinta(){const a=S.a;if(!a)return;const o=orden();S.o=o?.id;const old=o&
  +fila('Entrada límite',o.entrada)+fila('Stop loss',o.sl,'dn')+o.tps.map((t,i)=>fila('Take profit '+(i+1),t.p,'up',`Cierra ${E(t.pct)} % · ${N(R(o,t.p),1)} a 1`)).join('')
  +(k.ej?`<div class="f" style="grid-template-columns:1fr"><span class="sm mu">Para copiar también la cantidad, pon tu capital en <a href="#riesgo" style="color:var(--cy)">Cuánto poner</a>.</span></div>`:k.q>0?fila('Cantidad',k.copia,'',k.uni?'En lotes o contratos':'En '+E(base())):'')
  +`<button class="go" id="cop1">Copiar orden completa</button><p class="sm mu" style="margin-top:12px">${E(o.motivo)}</p>`;
- riesgo();
+ riesgo();preds();merc();
  $('analisis').innerHTML=`<h2>Análisis de ${E(a.nombre)}</h2><p style="margin:8px 0 12px;max-width:68ch">${E(a.resumen)}</p><div class="ana"><div>`+a.marcos.map(m=>`<div class="tf"><b>${E(m.tf)}</b><b class="${m.tendencia==='Bajista'?'dn':m.tendencia==='Alcista'?'up':''}">${E(m.tendencia)}</b><p class="sm mu">${E(m.nota)}</p></div>`).join('')
  +`<h3 style="margin:18px 0 6px">Niveles clave</h3>`+a.niveles.map(n=>`<div class="kv"><span>${E(n.tipo)}<br><span class="sm mu">${E(n.nota)}</span></span><b>${P(n.precio)}</b></div>`).join('')
- +`</div><div><h3 style="margin-top:10px">Qué puede pasar</h3><p class="sm mu">Probabilidades estimadas por Claude, no son una garantía.</p>`+a.escenarios.map(e=>`<div class="esc"><div><span>${E(e.nombre)}</span><span>${+e.prob} %</span></div><span class="bar"><i style="width:${+e.prob}%"></i></span><span class="sm mu">${E(e.nota)}</span></div>`).join('')+'</div></div>';
+ +`</div><div><h3 style="margin-top:10px">Qué puede pasar</h3><p class="sm mu">Probabilidades estimadas por Claude, no son una garantía.</p>`+a.escenarios.map(e=>`<div class="esc"><div><span>${tDir(dirEsc(e,a))} ${E(e.nombre)}</span><span style="white-space:nowrap">${+e.prob} %</span></div><span class="bar"><i style="width:${+e.prob}%"></i></span><span class="sm mu">${E(e.nota)}</span></div>`).join('')+'</div></div>';
  if(WEB)mira();vivo();hist();dibuja();yo()}
 
 const usd=()=>cot()==='USDT'?'USDT':'USD';
@@ -258,20 +265,38 @@ function hist(){const fs=S.an.flatMap(a=>a.ordenes.map(o=>({a,o,e:S.seg[clave(a,
  if($('filas').contains(document.activeElement)&&document.activeElement.tagName==='SELECT')return;
  $('filas').innerHTML=fs.slice(0,40).map(({a,o,e})=>{const r=rTotal(o,e);return`<tr><td><button data-ir="${E(a.id)}|${E(o.id)}">${E(o.lado)} ${E(a.simbolo)}</button><td>${fecha(a.fecha)}<td>${P(o.entrada,a)}<td class="${r>0?'up':r<0?'dn':'mu'}">${r==null?'Sin cerrar':(r>0?'+':'−')+N(Math.abs(r),1)+' R'}<td>${S.edita?`<select id="e-${E(clave(a,o))}" data-k="${E(clave(a,o))}" aria-label="Estado de ${E(o.nombre)}">${Object.entries(ESTADOS).filter(([k])=>!/^tp/.test(k)||+k[2]<=o.tps.length).map(([k,v])=>`<option value="${k}"${k===e?' selected':''}>${v}</option>`).join('')}</select>`:E(ESTADOS[e]||e)}`}).join('')}
 
+// Cada predicción: hacia dónde va y su recorrido. Usa `dir` y `ruta` del análisis; si no vienen, salen de sus precios y de los niveles
+const cDir={Alcista:'Long',Bajista:'Short'},tDir=d=>`<span class="tag ${cDir[d]||'Neutro'}">${E(d)}</span>`,colDir={Alcista:'#1fcf8b',Bajista:'#ff5c72'};
+const cifras=(t,a)=>(t.match(/\d[\d.]*(?:,\d+)?/g)||[]).map(x=>+x.replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.')).filter(x=>x>a.precio*.8&&x<a.precio*1.2);
+function dirEsc(e,a){if(/^(Alcista|Bajista|Lateral)$/.test(e.dir))return e.dir;const t=e.nombre.toLowerCase(),n=cifras(e.nombre,a);
+ if(/\bentre\b|\brango\b/.test(t)&&!/recupera|pierde|rompe/.test(t))return'Lateral';if(/vuelve a subir|sigue subiendo|supera|recupera|al alza|cierra sobre|rebota desde/.test(t))return'Alcista';
+ if(/vuelve a caer|cay|ca[ií]da|pierde|falla|cierra bajo|^baja/.test(t))return'Bajista';return/frena/.test(t)&&n.length&&n.at(-1)<a.precio?'Bajista':'Lateral'}
+function rutaEsc(e,a){if(Array.isArray(e.ruta)&&e.ruta.length>1)return e.ruta;const p=a.precio,n=cifras(e.nombre,a),d=dirEsc(e,a),nv=[...a.niveles.map(x=>+x.precio),...a.ordenes.flatMap(o=>o.tps.map(t=>t.p))].sort((x,y)=>x-y),am=(nv.length?Math.max(...nv.map(x=>Math.abs(x-p))):p*.02)||p*.02;
+ const arr=x=>nv.find(z=>z>x*1.001)??x+am*.5,aba=x=>nv.filter(z=>z<x*.999).at(-1)??x-am*.5;
+ if(d==='Lateral'){const hi=n.length>1?Math.max(...n):n[0]>p?n[0]:arr(p),lo=n.length>1?Math.min(...n):n[0]<p?n[0]:aba(p);return[[0,p],[.22,hi],[.5,lo+(hi-lo)*.12],[.76,hi-(hi-lo)*.12],[1,(hi+lo)/2]]}
+ const s=d==='Alcista'?1:-1,mas=s>0?arr:aba,fav=n.filter(x=>(x-p)*s>0).sort((x,y)=>(x-y)*s),con=n.filter(x=>(x-p)*s<=0),giro=/retroced|rebota|frena/i.test(e.nombre)&&con.length?con.reduce((x,y)=>x+y,0)/con.length:null;
+ const mt=/(?:busca|buscar|(?:baja|sube) a|hacia) (\d[\d.,]*\d)/i,meta=[e.nombre,e.nota||''].map(t=>mt.exec(t)).filter(Boolean).flatMap(m=>cifras(m[1],a)).find(x=>(x-p)*s>0),f0=fav[0]??mas(p),fin=meta!=null?meta:fav.length>1?fav.at(-1):giro!=null?f0:fav.length?mas(f0):f0;
+ if(giro!=null)return[[0,p],[.35,giro],[.68,p+(fin-p)*.6],[.8,p+(fin-p)*.42],[1,fin]];return[[0,p],[.35,p+(fin-p)*.55],[.52,p+(fin-p)*.32],[1,fin]]}
+const mejorE=a=>a.escenarios.reduce((m,e,i)=>+e.prob>+a.escenarios[m].prob?i:m,0);
+const escAct=()=>{const a=S.a;if(!a?.escenarios?.length)return-1;return S.escA===a.id&&S.esc!=null?S.esc:a.ordenes.length?-1:mejorE(a)};
+function preds(){const a=S.a,x=escAct();$('preds').innerHTML=`<div class="head"><h2>Tendencia de ${E(a.nombre)}</h2>${tDir(a.sesgo)}</div><div class="tds">${a.marcos.slice(0,3).map(m=>`<div><span class="sm mu">${{'1D':'1 día','4h':'4 horas','1h':'1 hora','15m':'15 minutos'}[m.tf]||E(m.tf)}</span><b class="${m.tendencia==='Bajista'?'dn':m.tendencia==='Alcista'?'up':''}">${E(m.tendencia)}</b></div>`).join('')}</div><h2>${a.escenarios.length===3?'Tres predicciones':'Predicciones'}</h2><p class="sm mu">Toca una para verla en la gráfica. Los porcentajes son estimaciones de Claude, no una garantía.</p><div class="prs">${a.escenarios.map((e,i)=>`<button data-e="${i}" aria-pressed="${S.vista==='pred'&&i===x}"><span class="pc">${+e.prob} %${tDir(dirEsc(e,a))}</span><span class="no">${E(e.nombre)}</span><span class="bar"><i style="width:${+e.prob}%"></i></span><span class="sm mu">${E(e.nota)}</span></button>`).join('')}</div>`}
+function merc(){$('merc').innerHTML=ult().map(a=>{const e=a.escenarios[mejorE(a)];return`<button data-mk="${E(a.id)}"><b>${E(a.nombre)}</b>${tDir(a.sesgo)}${e?`<span class="sm mu">${+e.prob} %: ${E(e.nombre)}</span>`:''}</button>`}).join('')}
+
 let geo=null;
-let cursor=null;function dibuja(cur){cursor=cur;const g=$('g'),W=g.clientWidth,H=g.clientHeight,d=serie(S.a,S.tf);if(!W||!d)return;const o=orden(),pred=!!o&&S.vista==='pred';
+let cursor=null;function dibuja(cur){cursor=cur;const g=$('g'),W=g.clientWidth,H=g.clientHeight,d=serie(S.a,S.tf);if(!W||!d)return;const ei=S.vista==='pred'?escAct():-1,esc=ei<0?null:S.a.escenarios[ei],o=esc?null:orden(),pred=S.vista==='pred'&&!!(o||esc),ruta=pred?esc?rutaEsc(esc,S.a):o.ruta:null,cr=esc?colDir[dirEsc(esc,S.a)]||'#f7b955':'#fff';
  const chico=W<520,gut=chico?80:92,tod=[...d.velas,...(d.despues||[])],post=pred?d.despues||[]:[],ini=pred?d.velas.slice(-Math.max(12,(chico?34:64)-post.length)):tod.slice(chico?-44:-90),fut=pred?Math.max(Math.round((ini.length+post.length)*.45),post.length+4):2;
  const n=ini.length,bw=(W-gut)/(n+fut),X=i=>(i+.5)*bw,todas=[...ini,...post],hv=!pred&&todas.some(v=>v.v>0)?62:0,B=H-24-hv,L=live()?.p;
  let lo=Math.min(...todas.map(v=>v.l)),hi=Math.max(...todas.map(v=>v.h));if(L){lo=Math.min(lo,L);hi=Math.max(hi,L)}
- if(pred){lo=Math.min(lo,o.sl,...o.tps.map(t=>t.p));hi=Math.max(hi,o.sl,...o.tps.map(t=>t.p))}
+ if(ruta){lo=Math.min(lo,...ruta.map(z=>z[1]));hi=Math.max(hi,...ruta.map(z=>z[1]))}if(o&&pred){lo=Math.min(lo,o.sl,...o.tps.map(t=>t.p));hi=Math.max(hi,o.sl,...o.tps.map(t=>t.p))}
  const m=(hi-lo)*.05;lo-=m;hi+=m;const Y=p=>12+(hi-p)/(hi-lo)*(B-12),x0=n*bw,x1=W-gut;let s='';
  const e10=10**Math.floor(Math.log10((hi-lo)/6)),paso=[1,2,2.5,5,10].map(q=>q*e10).find(q=>(hi-lo)/q<=6);
- const pil=pred?[{p:o.entrada,t:'Entrada',c:'#22d3ee',k:'#03141c'},{p:o.sl,t:'SL',c:'#ff5c72',k:'#2a0008'},...o.tps.map((t,i)=>({p:t.p,t:'TP'+(i+1),c:'#1fcf8b',k:'#00200f'}))]:S.a.niveles.filter(l=>l.precio>lo&&l.precio<hi).map(l=>({p:l.precio,t:l.tipo[0]==='R'?'Res.':'Sop.',c:'#a78bfa',k:'#150a33',z:1}));
+ const pil=pred&&o?[{p:o.entrada,t:'Entrada',c:'#22d3ee',k:'#03141c'},{p:o.sl,t:'SL',c:'#ff5c72',k:'#2a0008'},...o.tps.map((t,i)=>({p:t.p,t:'TP'+(i+1),c:'#1fcf8b',k:'#00200f'}))]:S.a.niveles.filter(l=>l.precio>lo&&l.precio<hi).map(l=>({p:l.precio,t:l.tipo[0]==='R'?'Res.':'Sop.',c:'#a78bfa',k:'#150a33',z:1}));
+ if(esc&&(Array.isArray(esc.ruta)||[...cifras(esc.nombre+' '+(esc.nota||''),S.a),...S.a.niveles.map(x=>+x.precio),...S.a.ordenes.flatMap(z=>z.tps.map(t=>t.p))].includes(ruta.at(-1)[1])))pil.push({p:ruta.at(-1)[1],t:'Fin',c:cr,k:'#04060d'});
  if(L)pil.push({p:L,t:'Ya',c:'#eef4ff',k:'#04060d',z:1});
  pil.sort((a,b)=>b.p-a.p);pil.forEach((q,i)=>{q.y=Math.max(Y(q.p),i?pil[i-1].y+21:0)});
  for(let i=pil.length-1,l=B;i>=0;i--){pil[i].y=Math.min(pil[i].y,l);l=pil[i].y-21}
  for(let p=Math.ceil(lo/paso)*paso;p<hi;p+=paso){const y=Y(p);s+=`<path d="M0 ${y}H${x1}" stroke="#152238"/>`;if(!pil.some(q=>Math.abs(q.y-y)<19))s+=`<text x="${x1+8}" y="${y+4}" fill="#9badc9">${P(p)}</text>`}
- if(pred){const e=Y(o.entrada),t=Y(o.tps.at(-1).p),l=Y(o.sl);s+=`<rect x="${x0}" y="${Math.min(e,t)}" width="${x1-x0}" height="${Math.abs(e-t)}" fill="#1fcf8b" opacity=".13"/><rect x="${x0}" y="${Math.min(e,l)}" width="${x1-x0}" height="${Math.abs(e-l)}" fill="#ff5c72" opacity=".17"/>`;
+ if(pred&&o){const e=Y(o.entrada),t=Y(o.tps.at(-1).p),l=Y(o.sl);s+=`<rect x="${x0}" y="${Math.min(e,t)}" width="${x1-x0}" height="${Math.abs(e-t)}" fill="#1fcf8b" opacity=".13"/><rect x="${x0}" y="${Math.min(e,l)}" width="${x1-x0}" height="${Math.abs(e-l)}" fill="#ff5c72" opacity=".17"/>`;
   if(o.zona)s+=`<rect x="0" y="${Y(o.zona[1])}" width="${x1}" height="${Math.max(3,Y(o.zona[0])-Y(o.zona[1]))}" fill="#22d3ee" opacity=".14"/>`}
  pil.forEach(q=>{s+=`<path d="M${q.z?0:x0} ${Y(q.p)}H${x1}l7 ${q.y-Y(q.p)}" fill="none" stroke="${q.c}" stroke-width="1.5" ${q.z?'stroke-dasharray="5 5" opacity=".75"':''}/>`});
  const vela=(v,i,op=1)=>{const x=X(i),c=v.c>=v.o?'#1fcf8b':'#ff5c72',w=Math.max(2,Math.min(12,bw*.7)),y=Y(Math.max(v.o,v.c));return`<g opacity="${op}" fill="${c}"><path d="M${x} ${Y(v.h)}V${Y(v.l)}" stroke="${c}"/><rect x="${x-w/2}" y="${y}" width="${w}" height="${Math.max(1.5,Math.abs(Y(v.o)-Y(v.c)))}" rx="1"/></g>`};
@@ -279,25 +304,27 @@ let cursor=null;function dibuja(cur){cursor=cur;const g=$('g'),W=g.clientWidth,H
  for(const[k,c]of[['m28','#a78bfa'],['m7','#f7b955']]){const q=todas.map((v,i)=>v[k]&&v[k]<hi&&v[k]>lo?`${X(i)} ${Y(v[k])}`:null).filter(Boolean);if(q.length)s+=`<polyline points="${q.join(' ')}" fill="none" stroke="${c}" stroke-width="1.6" opacity=".9"/>`}
  ini.forEach((v,i)=>s+=vela(v,i));
  if(pred){s+=`<path d="M${x0} 8V${B}" stroke="#9badc9" stroke-dasharray="2 4"/><text x="${x0+6}" y="${H-7}" fill="#9badc9">${chico?'Predicción':'Predicción, recorrido ilustrativo'}</text>`;
-  const q=o.ruta.map(([t,p])=>[x0+t*(x1-x0-8),Y(p)]);
-  s+=`<polyline points="${q.map(z=>z.join(' ')).join(' ')}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7 5"/>`+q.slice(1).map(z=>`<circle cx="${z[0]}" cy="${z[1]}" r="4" fill="#04060d" stroke="#fff" stroke-width="2"/>`).join('')}
+  const q=ruta.map(([t,p])=>[x0+t*(x1-x0-8),Y(p)]);
+  s+=`<polyline points="${q.map(z=>z.join(' ')).join(' ')}" fill="none" stroke="${cr}" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7 5"/>`+q.slice(1).map(z=>`<circle cx="${z[0]}" cy="${z[1]}" r="4" fill="#04060d" stroke="${cr}" stroke-width="2"/>`).join('')}
  post.forEach((v,i)=>s+=vela(v,n+i));
  const hrs=HORAS[S.tf]*36e5,fin=+new Date(d.fin),hora=i=>new Date(todas[i]?.t||fin-(n-1-i)*hrs),fmt=t=>S.tf==='1D'?t.toLocaleDateString('es-ES',{day:'numeric',month:'short',timeZone:'UTC'}):t.toLocaleString('es-ES',{timeZone:TZ,day:'numeric',month:S.tf==='4h'?'short':undefined,hour:S.tf==='4h'?undefined:'2-digit',minute:S.tf==='4h'?undefined:'2-digit'});
  const cada=Math.ceil(76/bw);for(let i=Math.floor(cada/2);X(i)<x0-34;i+=cada)s+=`<text x="${Math.max(X(i),24)}" y="${H-7}" fill="#9badc9" text-anchor="middle">${fmt(hora(i))}</text>`;
  pil.forEach(q=>{s+=`<rect x="${x1+7}" y="${q.y-9.5}" width="${gut-8}" height="19" rx="5" fill="${q.c}"/><text x="${x1+11}" y="${q.y+4}" fill="${q.k}" ${chico?'style="font-size:11px"':''}>${q.t==='Entrada'?'Ent.':q.t} ${P(q.p)}</text>`});
  if(cur!=null&&todas[cur])s+=`<path d="M${X(cur)} 8V${B}" stroke="#cfe6ff" opacity=".6"/>`;
- g.innerHTML=s;g.setAttribute('aria-label',`Gráfica de ${S.a.simbolo} en ${S.tf}. ${pred?`${o.lado}: entrada ${P(o.entrada)}, stop ${P(o.sl)}, objetivos ${o.tps.map(t=>P(t.p)).join(', ')}.`:''}`);
+ g.innerHTML=s;g.setAttribute('aria-label',`Gráfica de ${S.a.simbolo} en ${S.tf}. ${esc?`Predicción ${dirEsc(esc,S.a)}, ${+esc.prob} %: ${esc.nombre}.`:pred?`${o.lado}: entrada ${P(o.entrada)}, stop ${P(o.sl)}, objetivos ${o.tps.map(t=>P(t.p)).join(', ')}.`:''}`);
  geo={bw,n:todas.length};const c=cur!=null&&todas[cur]?cur:todas.length-1,v=todas[c];
  $('lec').textContent=`${S.tf==='1D'?fmt(hora(c)):hora(c).toLocaleString('es-ES',{timeZone:TZ,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · Abre ${P(v.o)} · Máx ${P(v.h)} · Mín ${P(v.l)} · Cierra ${P(v.c)}`;
- $('key').innerHTML=`<span><i style="color:#f7b955"></i>MA7</span><span><i style="color:#a78bfa"></i>MA28</span>${pred?'<span><i style="color:#fff;border-top-style:dashed"></i>Predicción</span><span><i style="color:#22d3ee"></i>Zona de entrada</span>':''}<span>${E(d.origen)}.</span>${pred&&!post.length?'<span>Sin velas posteriores en esta temporalidad.</span>':''}`}
+ $('key').innerHTML=`<span><i style="color:#f7b955"></i>MA7</span><span><i style="color:#a78bfa"></i>MA28</span>${pred?`<span><i style="color:${cr};border-top-style:dashed"></i>${esc?`Predicción: ${dirEsc(esc,S.a).toLowerCase()}, ${+esc.prob} %`:'Predicción de la orden'}</span>`:''}${pred&&o?'<span><i style="color:#22d3ee"></i>Zona de entrada</span>':''}<span>${E(d.origen)}.</span>${pred&&!post.length?'<span>Sin velas posteriores en esta temporalidad.</span>':''}`}
 
 const ro=new ResizeObserver(()=>S.a&&dibuja());ro.observe($('g'));
 const mov=e=>{if(!geo)return;const i=Math.floor((e.clientX-$('g').getBoundingClientRect().left)/geo.bw);dibuja(i>=0&&i<geo.n?i:null)};
 $('g').addEventListener('pointermove',mov);$('g').addEventListener('pointerdown',mov);$('g').addEventListener('pointerleave',()=>dibuja());
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.par){S.a=S.an.find(x=>x.id===d.par);S.o=null;pinta();cargaVelas()}else if(d.o){S.o=d.o;pinta()}else if(d.t){S.tf=d.t;pinta()}else if(d.v&&b.closest('#vista')){S.vista=d.v;pinta()}else if(d.c)copiar(d.c,`${d.n}: ${d.c} copiado`);
+ if(d.e!=null){const i=+d.e;S.esc=S.vista==='pred'&&escAct()===i&&S.a.ordenes.length?null:i;S.escA=S.a.id;S.vista='pred';pinta();document.querySelector(`[data-e="${i}"]`)?.focus({preventScroll:true});const r=$('g').getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)$('grafica').scrollIntoView({block:'start'})}
+ else if(d.mk){S.a=S.an.find(x=>x.id===d.mk)||S.a;S.o=null;pinta();cargaVelas();location.hash='#operar'}
+ else if(d.par){S.a=S.an.find(x=>x.id===d.par);S.o=null;pinta();cargaVelas()}else if(d.o){S.o=d.o;S.esc=null;pinta()}else if(d.t){S.tf=d.t;pinta()}else if(d.v&&b.closest('#vista')){S.vista=d.v;pinta()}else if(d.c)copiar(d.c,`${d.n}: ${d.c} copiado`);
  else if(b.id==='cop1'||b.id==='cop2'){if(S.a)copiaOrden()}
- else if(d.ir){const[a,o]=d.ir.split('|');S.a=S.an.find(x=>x.id===a)||S.a;S.o=o;pinta();cargaVelas();location.hash='#operar';scrollTo(0,0)}});
+ else if(d.ir){const[a,o]=d.ir.split('|');S.a=S.an.find(x=>x.id===a)||S.a;S.o=o;S.esc=null;pinta();cargaVelas();location.hash='#operar';scrollTo(0,0)}});
 $('filas').addEventListener('change',async e=>{const k=e.target.dataset.k,antes=S.seg[k],v=e.target.value;e.target.blur();S.seg[k]=v;hist();
  if(WEB){try{localStorage.setItem('base-trading-seguimiento',JSON.stringify(S.seg));toast('Guardado en este navegador')}catch{toast('No se pudo guardar.')}return}
  try{await S.db.doc('seguimiento/'+k).set({estado:v,cambiado:new Date().toISOString()});toast('Estado guardado')}catch{antes?S.seg[k]=antes:delete S.seg[k];hist();toast('No se pudo guardar. Inténtalo de nuevo.')}});
@@ -385,7 +412,7 @@ function yo(){if(!S.an.length)return;migra();for(const m of Y.mias){const x=busc
  $('cif1').innerHTML=$('cif2').innerHTML=c;$('cif1').hidden=!Y.n&&!Y.mias.length;
  const ah=sirven();$('ahora').innerHTML=ah.map(({a,o})=>`<button class="ord" data-ir="${E(a.id)}|${E(o.id)}"><b>${tag(o.lado)}${E(a.nombre)}</b><b class="der">${P(o.entrada,a)}</b><span class="sm mu">${o.auto==='abierta'?'La condición ya se cumplió':'Esperando su condición'}</span><span class="sm mu der">Hasta ${fechaHora(hasta(o,a))}</span></button>`).join('')||'<p class="mu vac">Ahora no hay ninguna orden para poner. Es mejor esperar a la próxima revisión.</p>';
  $('ultimas').innerHTML=Y.mias.slice(0,4).map(m=>`<div class="ord"><b>${tag(m.lado)}${E(m.nombre)}</b><b class="der ${cR(rMia(m))}">${conR(rMia(m))}</b><span class="sm mu">${fechaHora(m.t)}</span><span class="sm mu der">${EST[est(m)]}</span></div>`).join('')||'<p class="mu vac">Todavía no has copiado ninguna. Abre una orden, pulsa «Copiar orden completa» y aparecerá aquí.</p>';
- $('segui').hidden=!WEB||!Y.mias.length||!!yoId;
+ $('segui').hidden=!WEB||!Y.mias.length;
  const f=JSON.stringify([Y.mias,Y.mias.map(est)]);if(f!==firma&&!$('mias').contains(document.activeElement)){firma=f;
  $('mias').innerHTML=Y.mias.map((m,i)=>`<div class="m"><div><b>${tag(m.lado)} ${E(m.nombre)}</b><p class="sm mu">Copiada el ${fechaHora(m.t)}. Entrada ${N(m.entrada,m.dec)}, SL ${N(m.sl,m.dec)}</p></div><label>Cómo terminó<select data-mi="${i}">${Object.entries(EST).filter(([k])=>!/^tp/.test(k)||+k[2]<=m.tps.length).map(([k,v])=>`<option value="${k}"${k===est(m)?' selected':''}>${v}</option>`).join('')}</select></label><label>Tu precio de entrada<input data-mr="${i}" inputmode="decimal" value="${E(m.real||'')}" placeholder="${E(m.entrada)}"></label><span class="res ${cR(rMia(m))}">${conR(rMia(m))||'<span class="sm mu">Sin cerrar</span>'}</span><button class="q" data-mq="${i}" aria-label="Quitar esta orden de tu lista">×</button></div>`).join('')||'<p class="mu">Todavía no has copiado ninguna. Ve a Operar y pulsa «Copiar orden completa».</p>'}
  curva()}
