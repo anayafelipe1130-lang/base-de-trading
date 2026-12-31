@@ -523,8 +523,8 @@ $('mias').addEventListener('change',e=>{const d=e.target.dataset,i=d.mi??d.mr;if
 $('mias').addEventListener('click',e=>{const i=e.target.closest('[data-mq]')?.dataset.mq;if(i==null)return;const[m]=Y.mias.splice(i,1);pon('mias',Y.mias);quita(m.k);document.activeElement?.blur();firma='';yo();toast(`${m.lado} ${m.nombre} quitada de tu lista`)});
 
 // Buzón: llega a un Formulario de Google, sin cuenta. Las respuestas publicadas salen de respuestas.json
-const BZ='https://docs.google.com/forms/d/e/1FAIpQLSdiVnv9-xfzwXwiyiOPuFJtxTV-0HCvj2374fja6fjUazCPlw/formResponse';
-const manda=(tipo,msj,nombre='')=>fetch(BZ,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.2099465869':tipo,'entry.260873030':msj,'entry.1430228892':nombre}),signal:AbortSignal.timeout?.(15000)});
+const BZ='https://docs.google.com/forms/d/e/1FAIpQLSfiElMgWpijVLyX2PJx4v8JFzExDeFJyQ_Tef2lIyLl9dW8AA/formResponse';
+const manda=(tipo,msj,nombre='')=>fetch(BZ,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1666550977':tipo,'entry.487724272':msj,'entry.81914216':nombre}),signal:AbortSignal.timeout?.(15000)});
 async function envia(f,tipo,msj){const p=f.querySelector('[role=status]'),b=f.querySelector('.go'),d=new FormData(f);if(d.get('web'))return;p.className='sm mu';
  if(!msj.trim()){p.className='sm dn';p.textContent='Escribe o marca algo antes de enviar.';return}
  b.disabled=true;p.textContent='Enviando…';
