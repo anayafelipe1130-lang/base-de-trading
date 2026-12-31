@@ -2,6 +2,7 @@
 // La clave ANTHROPIC_API_KEY vive en los secretos de Supabase; nunca en este archivo.
 import Anthropic from "npm:@anthropic-ai/sdk@1.25.0";
 import { createClient } from "npm:@supabase/supabase-js@2.121.0";
+import { llaves, manda, ronda } from "./avisos.ts";
 
 const WEB = "https://anayafelipe1130-lang.github.io";
 const POR_PERSONA = 25, POR_DIA = 300;
@@ -71,6 +72,15 @@ const hora = () => new Date().toLocaleString("es-ES", { timeZone: "America/Panam
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cab });
   try {
+    const ruta = new URL(req.url).pathname.split("/").pop();
+    if (ruta === "ronda" && req.method === "POST") {
+      const { data } = await db.from("servidor").select("v").eq("k", "secreto").single();
+      if (!data?.v || req.headers.get("x-ronda") !== data.v) return da({ error: "no" }, 401);
+      const r = await fetch(`${WEB}/base-de-trading/datos.json?t=${Math.floor(Date.now() / 60_000)}`, { signal: AbortSignal.timeout(10_000) });
+      if (!r.ok) throw new Error("datos.json " + r.status);
+      return da(await ronda(db, WEB, await r.json()));
+    }
+    if (ruta === "llave" && req.method === "GET") return da({ llave: (await llaves(db)).publicKey });
     if (req.method === "GET") { // resumen anónimo para las revisiones del mercado
       const { data, error } = await db.rpc("resumen_ordenes");
       if (error) throw error;
@@ -83,6 +93,10 @@ Deno.serve(async (req) => {
       const { error } = await db.auth.admin.deleteUser(user.id);
       if (error) throw error;
       return da({ ok: true });
+    }
+    if (ruta === "prueba" && req.method === "POST") {
+      const { data } = await db.from("aparatos").select("*").eq("usuario", user.id);
+      return da({ enviados: await manda(db, WEB, data ?? [], { titulo: "Los avisos funcionan", texto: "Te avisaré aquí de órdenes nuevas, cambios del mercado y tus órdenes.", url: "#inicio", tag: "prueba" }) });
     }
     if (req.method !== "POST") return da({ error: "metodo" }, 405);
 
